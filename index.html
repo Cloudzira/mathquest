@@ -109,9 +109,17 @@ input{background:#0003;color:var(--tx);border:1px solid var(--bd)}
 body,body[data-t]{--card:rgba(255,255,255,.08)!important;--bd:rgba(255,255,255,.16)!important}
 body[data-t=SMA]{--card:rgba(255,255,255,.06)}
 .pill{color:var(--tx)}.op:disabled{color:var(--tx)}.op.ok:disabled{color:#06231a}.op.no:disabled{color:#fff}
+body,button,input{font-family:"Plus Jakarta Sans","Noto Sans Math","Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-family:"Sora","Plus Jakarta Sans","Noto Sans Math",system-ui,sans-serif}
+.q,.op,.ex{font-variant-numeric:lining-nums tabular-nums}
+.qi{line-height:1.6}
+sup,sub{font-size:.62em;line-height:0;font-weight:700}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 .15em;font-size:.85em}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .25em}
+.rt{white-space:nowrap}.rv{border-top:2px solid currentColor;padding:0 .08em;margin-left:1px}
 footer{padding-bottom:110px}
 </style>
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0a0f24"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&display=swap">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f24'/%3E%3Crect x='5' y='5' width='54' height='54' rx='11' fill='none' stroke='%23ffb020' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%232ee6a6' stroke-width='2'/%3E%3Cpath d='M21 21l22 22M43 21L21 43' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0a0f24"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Sora:wght@600;800&family=Noto+Sans+Math&display=swap">
 </head>
 <body>
 <div class="wrap">
@@ -249,16 +257,18 @@ $("#bback").onclick=()=>{selJ=st.j;selAv=st.av;$("#nm").value=st.name;homeUI();g
 $("#bprof").onclick=showProf;
 /* ===== LEVELS ===== */
 let cur={};
-function showLvls(i){cur.i=i;const x=J[st.j].isl[i];$("#ltt").textContent=`${x[1]} Pulau ${x[0]}`;$("#lsub").textContent=x[2];$("#lgrid").innerHTML=[...Array(10).keys()].map(k=>{const l=k+1,o=lvOpen(i,l),s=stars(st.j,i,l);return `<button class="lv ${l==10?"boss":""}" data-l="${l}" ${o?"":"disabled"}>${o?(l==10?"⚔️":l):"🔒"}<small>${s?"⭐".repeat(s):(l==10?"Bos":"")}</small></button>`}).join("");go("lvls")}
+function showLvls(i){cur.i=i;const x=J[st.j].isl[i];$("#ltt").textContent=`${x[1]} Pulau ${x[0]}`;$("#lsub").textContent=x[2];$("#lgrid").innerHTML=[...Array(10).keys()].map(k=>{const l=k+1,o=lvOpen(i,l),s=stars(st.j,i,l);return `<button class="lv ${l==10?"boss":""}" data-l="${l}" ${o?"":"disabled"}>${o?(l==10?"⚔️":l):"🔒"}<small>${s?"⭐".repeat(s):NQ[k]+" soal"}</small></button>`}).join("");go("lvls")}
 $("#lgrid").onclick=e=>{const b=e.target.closest(".lv");if(b&&!b.disabled)start(cur.i,+b.dataset.l)};
 $("#lback").onclick=showMap;
 /* ===== QUIZ ===== */
+const NQ=[5,6,5,7,6,8,7,9,8,12],SUPM="⁰¹²³⁴⁵⁶⁷⁸⁹⁻",SUBM="₀₁₂₃₄₅₆₇₈₉";
+function mj(s){return esc(s).replace(/½/g,"1/2").replace(/⅓/g,"1/3").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,m=>"<sup>"+[...m].map(c=>c=="⁻"?"−":SUPM.indexOf(c)).join("")+"</sup>").replace(/[₀-₉]+/g,m=>"<sub>"+[...m].map(c=>SUBM.indexOf(c)).join("")+"</sub>").replace(/\^(-?\d+)/g,"<sup>$1</sup>").replace(/ᵖ/g,"<sup><i>p</i></sup>").replace(/(\d+)\/(\d+)/g,'<span class="fr"><span>$1</span><span>$2</span></span>').replace(/√(\d+)/g,'<span class="rt">√<span class="rv">$1</span></span>')}
 let Q,qi,lives,wrong,okc,tm,tl,hinted,done,armed=false;
-function start(i,l){cur={i,l};const g=J[st.j].isl[i][3],n=l==10?8:5;Q=[];const seen=new Set();let k=0;while(Q.length<n&&k++<300){const q=g(l);if(!seen.has(q.q)){seen.add(q.q);Q.push(q)}}const wk=st.wk[st.j+i]||0;if(wk>=3){const q=g(Math.max(1,l-3));q.e="📘 Latihan tambahan: "+q.e;Q.unshift(q);st.wk[st.j+i]=0}qi=0;lives=3;wrong=0;okc=0;armed=false;$("#mon").textContent=l==10?"🐉":J[st.j].mon;go("quiz");ask()}
+function start(i,l){cur={i,l};const g=J[st.j].isl[i][3],n=NQ[l-1];Q=[];const seen=new Set();let k=0;while(Q.length<n&&k++<300){const q=g(l);if(!seen.has(q.q)){seen.add(q.q);Q.push(q)}}const wk=st.wk[st.j+i]||0;if(wk>=3){const q=g(Math.max(1,l-3));q.e="📘 Latihan tambahan: "+q.e;Q.unshift(q);st.wk[st.j+i]=0}qi=0;lives=3;wrong=0;okc=0;armed=false;$("#mon").textContent=l==10?"🐉":J[st.j].mon;go("quiz");ask()}
 function lifeUI(){$("#lv").textContent="❤️".repeat(lives)+"🖤".repeat(3-lives);$("#qc").textContent="🪙 "+st.coins;$("#hp").style.width=(Q.length-okc)/Q.length*100+"%"}
-function ask(){hinted=false;done=false;const q=Q[qi];$("#qn").textContent=`Soal ${qi+1}/${Q.length}`;lifeUI();$("#qt").textContent=q.q;$("#ops").innerHTML=q.o.map((o,i)=>`<button class="op" data-i="${i}">${fm(o)}</button>`).join("");$("#fb").innerHTML="";$("#hint").disabled=false;$("#sw").textContent="🔁 "+st.inv.swap;$("#sd").textContent=armed?"🛡️ aktif":"🛡️ "+st.inv.shield;tl=35;clearInterval(tm);tm=setInterval(()=>{tl-=.1;$("#bar").style.width=Math.max(0,tl/35*100)+"%";if(tl<=0)ans(-1)},100)}
+function ask(){hinted=false;done=false;const q=Q[qi];$("#qn").textContent=`Soal ${qi+1}/${Q.length}`;lifeUI();$("#qt").innerHTML='<div class="qi">'+mj(q.q)+'</div>';$("#ops").innerHTML=q.o.map((o,i)=>`<button class="op" data-i="${i}">${mj(fm(o))}</button>`).join("");$("#fb").innerHTML="";$("#hint").disabled=false;$("#sw").textContent="🔁 "+st.inv.swap;$("#sd").textContent=armed?"🛡️ aktif":"🛡️ "+st.inv.shield;tl=35;clearInterval(tm);tm=setInterval(()=>{tl-=.1;$("#bar").style.width=Math.max(0,tl/35*100)+"%";if(tl<=0)ans(-1)},100)}
 $("#ops").onclick=e=>{const b=e.target.closest(".op");if(b&&!b.disabled)ans(+b.dataset.i)};
-function ans(i){clearInterval(tm);done=true;const q=Q[qi],bs=[...document.querySelectorAll(".op")];bs.forEach(b=>b.disabled=true);$("#hint").disabled=true;bs[q.c].classList.add("ok");if(i==q.c){okc++;bp(660);lifeUI();qi++;setTimeout(nx,650)}else{if(i>=0)bs[i].classList.add("no");bp(200,.3);const sv=armed;if(armed){armed=false}else{lives--;wrong++;st.wk[st.j+cur.i]=(st.wk[st.j+cur.i]||0)+1;save()}lifeUI();$("#fb").innerHTML=`<div class="ex">${i<0?"⏰ Waktu habis. ":(sv?"🛡️ Perisai menyelamatkanmu! ":"❌ Belum tepat. ")}💡 ${q.e}</div><button class="btn" id="nxb">Lanjut</button>`;$("#nxb").onclick=()=>{qi++;nx()}}}
+function ans(i){clearInterval(tm);done=true;const q=Q[qi],bs=[...document.querySelectorAll(".op")];bs.forEach(b=>b.disabled=true);$("#hint").disabled=true;bs[q.c].classList.add("ok");if(i==q.c){okc++;bp(660);lifeUI();qi++;setTimeout(nx,650)}else{if(i>=0)bs[i].classList.add("no");bp(200,.3);const sv=armed;if(armed){armed=false}else{lives--;wrong++;st.wk[st.j+cur.i]=(st.wk[st.j+cur.i]||0)+1;save()}lifeUI();$("#fb").innerHTML=`<div class="ex">${i<0?"⏰ Waktu habis. ":(sv?"🛡️ Perisai menyelamatkanmu! ":"❌ Belum tepat. ")}💡 ${mj(q.e)}</div><button class="btn" id="nxb">Lanjut</button>`;$("#nxb").onclick=()=>{qi++;nx()}}}
 function nx(){if(lives<=0)return fin(false);if(qi>=Q.length)return fin(true);ask()}
 $("#hint").onclick=()=>{if(hinted)return;if(st.coins<5){$("#fb").innerHTML='<div class="ex">Koin belum cukup. Selesaikan level untuk mendapat koin.</div>';return}st.coins-=5;save();hinted=true;$("#hint").disabled=true;const q=Q[qi];let n=0;document.querySelectorAll(".op").forEach((b,i)=>{if(i!=q.c&&n<2){b.classList.add("hide");b.disabled=true;n++}});lifeUI()};
 $("#qx").onclick=()=>{clearInterval(tm);showLvls(cur.i)};
