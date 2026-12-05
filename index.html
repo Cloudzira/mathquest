@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MathQuest Nusantara</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eaf4ff;--bg2:#cfe8ff;--card:#fff;--tx:#17324d;--mut:#5b7189;--ac:#ff8a1f;--ok:#2bb673;--no:#e5484d;--bd:#cfe0f1}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1b2b;--bg2:#16273d;--card:#1b2f48;--tx:#e8f1fb;--mut:#9db3c9;--bd:#2c4666}}
+:root[data-theme=dark]{--bg:#0f1b2b;--bg2:#16273d;--card:#1b2f48;--tx:#e8f1fb;--mut:#9db3c9;--bd:#2c4666}
+body[data-t=SD]{--bg:#fff3cf;--bg2:#bfe9ff;--card:#fff;--tx:#3a2a12;--mut:#7a6440;--ac:#ff7a1a;--bd:#f0d48a}
+body[data-t=SMP]{--bg:#e2fbf1;--bg2:#c4e6ff;--card:#fff;--tx:#10384a;--mut:#4d7384;--ac:#f26b3a;--bd:#a9dcd0}
+body[data-t=SMA]{--bg:#0b1020;--bg2:#1a1f45;--card:#171d3a;--tx:#e6ebff;--mut:#9aa6d6;--ac:#37d6c4;--bd:#2d3668}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--tx);font:16px/1.45 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-family:"Georgia","Cambria",serif;margin:.2em 0}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 80px}
+.scr{display:none}.scr.on{display:block}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:18px;padding:14px;margin:10px 0}
+.btn{display:inline-block;border:0;border-radius:14px;padding:12px 18px;background:var(--ac);color:#fff;font:700 16px inherit;font-family:inherit;cursor:pointer;margin:4px 4px 4px 0}
+.btn.alt{background:transparent;color:var(--tx);border:2px solid var(--bd)}
+.btn:disabled{opacity:.5}
+.btn:focus-visible,.op:focus-visible,.isl:focus-visible,.lv:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+input{width:100%;padding:12px;border-radius:12px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.jj{flex:1;min-width:140px;text-align:center;border:3px solid var(--bd);background:var(--card);color:var(--tx);border-radius:16px;padding:12px 8px;cursor:pointer;font:inherit}
+.jj.sel{border-color:var(--ac);transform:scale(1.03)}
+.jj b{display:block;font-size:20px}
+.av{font-size:30px;border:3px solid var(--bd);background:var(--card);border-radius:14px;padding:4px 8px;cursor:pointer}
+.av.sel{border-color:var(--ac)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{background:var(--card);border:2px solid var(--bd);border-radius:99px;padding:4px 10px;font-weight:700;font-size:14px}
+.ic{background:var(--card);border:2px solid var(--bd);border-radius:12px;padding:6px 10px;cursor:pointer;font-size:18px;color:var(--tx)}
+.isl{display:flex;gap:12px;align-items:center;width:84%;background:var(--card);border:3px solid var(--bd);border-radius:22px;padding:12px;margin:14px 0;cursor:pointer;color:var(--tx);font:inherit;text-align:left;position:relative}
+.isl.r{margin-left:auto}
+.isl .em{font-size:40px;width:60px;height:60px;display:grid;place-items:center;border-radius:50%;background:var(--bg2)}
+.isl.lock{filter:grayscale(1);opacity:.55}
+.isl small{color:var(--mut);display:block}
+.prog{height:8px;border-radius:9px;background:var(--bd);overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--ok)}
+.trail{position:relative}
+.trail:before{content:"";position:absolute;left:50%;top:10px;bottom:10px;border-left:4px dotted var(--bd)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.lv{border:3px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;padding:10px 0;font:700 17px inherit;font-family:inherit;cursor:pointer;text-align:center}
+.lv small{display:block;font-size:11px;min-height:15px}
+.lv:disabled{opacity:.45}
+.lv.boss{border-color:var(--ac)}
+.q{font-size:21px;font-weight:700;margin:12px 0;min-height:70px}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.op{border:3px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;padding:16px 6px;font:700 19px inherit;font-family:inherit;cursor:pointer}
+.op.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.op.no{background:var(--no);color:#fff;border-color:var(--no)}
+.op:disabled{opacity:1}.op.hide{visibility:hidden}
+.tm{height:10px;border-radius:9px;background:var(--bd);overflow:hidden}
+.tm i{display:block;height:100%;width:100%;background:var(--ac)}
+.hp i{background:var(--no)}
+.ex{background:var(--bg2);border-radius:12px;padding:10px;margin:10px 0}
+.big{font-size:56px;text-align:center}
+.bd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:13px}
+.bd div{background:var(--card);border:2px solid var(--bd);border-radius:12px;padding:8px 4px}
+.bd .off{opacity:.35;filter:grayscale(1)}
+.bd span{font-size:28px;display:block}
+.mod{position:fixed;inset:0;background:#000b;display:none;z-index:20;overflow:auto;padding:16px}
+.mod.on{display:block}
+.mod img{width:100%;border-radius:10px;background:#fff}
+footer{text-align:center;color:var(--mut);padding:18px 10px 28px;font-size:14px}
+footer a{color:var(--tx)}footer .h{color:#e0245e}
+.soc{display:flex;justify-content:center;gap:16px;margin-top:10px}
+.soc a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--bd);background:var(--card)}
+.soc svg{width:20px;height:20px;stroke:var(--tx);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.pop{animation:pop .5s}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+body{--bg:#0a0f24;--bg2:#161c4a;--card:rgba(255,255,255,.07);--tx:#eef2ff;--mut:#9aa6d6;--bd:rgba(255,255,255,.14);--ac:#ff7a59;--ac2:#ffc247;--ok:#22c58b;--no:#ff5470;padding-bottom:84px;background:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--ac) 35%,transparent),transparent),radial-gradient(700px 500px at -10% 30%,#3b2bff30,transparent),linear-gradient(180deg,var(--bg),var(--bg2));background-attachment:fixed;font-family:"Sora","Segoe UI",system-ui,sans-serif}
+body[data-t=SD]{--bg:#0d1230;--bg2:#1b1f5e;--tx:#fff7e6;--mut:#c4b8e8;--ac:#ffb020;--ac2:#ff6a3d}
+body[data-t=SMP]{--bg:#06191f;--bg2:#0d3140;--tx:#e9fff7;--mut:#8fd1c0;--ac:#2ee6a6;--ac2:#31b8ff}
+body[data-t=SMA]{--bg:#0a0a1c;--bg2:#1c1445;--tx:#eceaff;--mut:#a9a3e6;--ac:#8b7bff;--ac2:#37d6c4}
+h1,h2,h3{font-family:"Sora",system-ui,sans-serif;letter-spacing:-.02em}
+h1{font-size:38px;line-height:1.1;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;backdrop-filter:blur(14px);box-shadow:0 12px 32px #0005}
+.btn,.op,.lv{font-size:16px;font-weight:700}
+.btn{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#101322;border-radius:16px;box-shadow:0 8px 22px color-mix(in srgb,var(--ac) 40%,transparent)}
+.btn.alt{background:var(--card);color:var(--tx);box-shadow:none;border:1px solid var(--bd)}
+input{background:#0003;color:var(--tx);border:1px solid var(--bd)}
+.jj,.av,.pill,.ic{background:var(--card);border:1px solid var(--bd);color:var(--tx);backdrop-filter:blur(10px)}
+.jj.sel,.av.sel{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac),0 0 22px color-mix(in srgb,var(--ac) 50%,transparent)}
+.xp{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);font-weight:700}.xp .prog{flex:1}
+.tm,.prog{background:rgba(255,255,255,.12)}
+.prog i{background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.trail:before{display:none}
+.isl,.isl.r{width:100%;margin:12px 0;border:1px solid var(--bd);border-radius:24px;padding:14px;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04));backdrop-filter:blur(14px);box-shadow:0 12px 30px #0006;transition:transform .15s}
+.isl:active{transform:scale(.98)}
+.isl .em{width:68px;height:68px;border-radius:20px;background:radial-gradient(circle at 30% 25%,var(--ac2),var(--ac) 70%);box-shadow:0 0 26px color-mix(in srgb,var(--ac) 55%,transparent)}
+.isl small{color:var(--mut)}
+.lv{border-radius:50%;aspect-ratio:1;padding:0;display:grid;place-content:center;background:var(--card);border:1px solid var(--bd);color:var(--tx)}
+.lv.boss{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#101322;box-shadow:0 0 22px color-mix(in srgb,var(--ac) 55%,transparent)}
+.q{font-size:24px;padding:18px;border-radius:20px;background:var(--card);border:1px solid var(--bd);display:grid;place-items:center;text-align:center}
+.op{border-radius:18px;background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:20px 6px;font-size:22px;backdrop-filter:blur(10px)}
+.op:active{transform:scale(.97)}
+.op.ok{background:var(--ok);color:#06231a}.op.no{background:var(--no);color:#fff}
+.ex,.bd div{background:rgba(255,255,255,.08);border:1px solid var(--bd)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mod .card{background:#151b45;color:#eef2ff}
+#nav{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(92%,420px);padding:8px;border-radius:26px;background:rgba(14,18,48,.85);border:1px solid var(--bd);backdrop-filter:blur(18px);justify-content:space-around;z-index:15;box-shadow:0 14px 40px #000a}
+#nav button{flex:1;border:0;background:transparent;color:var(--mut);font-family:inherit;font-weight:700;font-size:12px;padding:8px;border-radius:18px;cursor:pointer}
+#nav button b{display:block;font-size:22px}
+#nav button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#101322}
+footer{padding-bottom:110px}
+</style>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0a0f24"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&display=swap">
+</head>
+<body>
+<div class="wrap">
+
+<section id="home" class="scr on">
+  <h1 style="font-size:34px">MathQuest Nusantara</h1>
+  <p>Jelajahi pulau demi pulau, kalahkan monster angka, kumpulkan koin, dan raih sertifikat.</p>
+  <div class="card">
+    <label for="nm"><b>Nama petualang</b></label>
+    <input id="nm" maxlength="20" placeholder="Tulis namamu" autocomplete="off">
+    <p><b>Pilih jenjang</b></p>
+    <div class="row" id="jj"></div>
+    <p><b>Pilih karakter</b></p>
+    <div class="row" id="avs"></div>
+    <button class="btn" id="go" style="margin-top:12px;width:100%">Mulai petualangan</button>
+  </div>
+</section>
+
+<section id="map" class="scr">
+  <div class="top"><div><b id="mnm"></b><br><small id="mjd"></small></div>
+    <div class="row"><button class="ic" id="bprof" aria-label="Profil, lencana, dan sertifikat">🏅</button><button class="ic" id="bmute" aria-label="Suara">🔊</button><button class="ic" id="bback" aria-label="Ganti jenjang">↩</button></div></div>
+  <div class="row" style="margin:8px 0"><span class="pill" id="pco"></span><span class="pill" id="pst"></span><span class="pill" id="psk"></span></div>
+  <div class="xp"><span id="xpl"></span><div class="prog" id="xpb"><i></i></div></div><div class="card" id="mis"></div>
+  <div class="trail" id="isls"></div>
+</section>
+
+<section id="lvls" class="scr">
+  <button class="btn alt" id="lback">← Peta</button>
+  <h2 id="ltt"></h2><p id="lsub" style="color:var(--mut)"></p>
+  <div class="grid" id="lgrid"></div>
+  <p style="color:var(--mut);font-size:14px">Level 10 adalah bos pulau. Bintang: ⭐⭐⭐ tanpa salah, ⭐⭐ satu salah, ⭐ dua salah.</p>
+</section>
+
+<section id="quiz" class="scr">
+  <div class="top"><b id="qn"></b><span id="lv"></span><span class="pill" id="qc"></span></div>
+  <div class="row" style="margin:8px 0"><span style="font-size:34px" id="mon">👾</span><div style="flex:1"><div class="tm hp"><i id="hp"></i></div><small style="color:var(--mut)">Nyawa monster</small></div></div>
+  <div class="tm"><i id="bar"></i></div>
+  <div class="q" id="qt"></div>
+  <div class="ops" id="ops"></div>
+  <div id="fb"></div>
+  <button class="btn alt" id="hint">💡 Hapus 2 pilihan (5 koin)</button>
+  <button class="btn alt" id="sd">🛡️ 0</button><button class="btn alt" id="sw">🔁 0</button><button class="btn alt" id="qx">Keluar</button>
+</section>
+
+<section id="shop" class="scr"><div id="shopc"></div></section>
+<section id="res" class="scr"></section>
+
+<section id="prof" class="scr">
+  <button class="btn alt" id="pback">← Peta</button>
+  <h2>Profil petualang</h2>
+  <div class="card" id="pinfo"></div>
+  <h3>Lencana</h3><div class="bd" id="pbd"></div>
+  <h3>Sertifikat</h3><div id="pcert"></div>
+</section>
+
+</div>
+
+<div class="mod" id="mod"><div class="wrap"><div class="card"><p id="mtt"></p><img id="mimg" alt="Sertifikat"><p style="font-size:13px;color:var(--mut)">Di HP: tekan lama gambar untuk menyimpan. Di komputer: klik Unduh.</p><a class="btn" id="mdl" download="sertifikat.png">Unduh PNG</a><button class="btn alt" id="mcl">Tutup</button></div></div></div>
+
+<nav id="nav"><button data-g="map" class="on"><b>🗺️</b>Peta</button><button data-g="shop"><b>🛒</b>Toko</button><button data-g="prof"><b>🏅</b>Profil</button></nav>
+<footer>
+  Crafted with <span class="h">♥</span> by <a href="https://kurniapedia.my.id/" target="_blank" rel="noopener"><b>Kurniapedia</b></a> 2026
+  <div class="soc">
+    <a href="https://instagram.com/kurniapedia" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+    <a href="https://tiktok.com/@kurniapedia" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M15 3v11a4 4 0 1 1-4-4"/><path d="M15 3c.4 2.4 2 4 5 4.2"/></svg></a>
+    <a href="https://kurniapedia.my.id/" target="_blank" rel="noopener" aria-label="Kurniapedia"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></a>
+  </div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s),R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,pick=a=>a[R(0,a.length-1)];
+const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const fm=n=>String(n).replace(/-/g,"−"),sup=n=>String(n).replace(/\d/g,c=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[c]).replace("-","⁻"),sub=n=>String(n).replace(/\d/g,c=>"₀₁₂₃₄₅₆₇₈₉"[c]);
+const gcd=(a,b)=>b?gcd(b,a%b):a,fa=n=>n<2?1:n*fa(n-1),Cb=(n,r)=>fa(n)/(fa(r)*fa(n-r)),Pm=(n,r)=>fa(n)/fa(n-r);
+function mk(q,a,w,e){a=String(a);const s=[a];w.forEach(x=>{x=String(x);if(!s.includes(x)&&s.length<4)s.push(x)});let k=1;while(s.length<4){const x=String(parseInt(a)+k++);if(!s.includes(x))s.push(x)}const o=sh(s);return{q,o,c:o.indexOf(a),e}}
+function nq(q,a,e,st){st=st||(Math.abs(a)>=300?10:Math.abs(a)>=60?5:1);const w=[];for(let i=0;i<12;i++){const x=a+pick([-3,-2,-1,1,2,3])*st;if(x!==a&&(a<0||x>=0))w.push(x)}return mk(q,a,w,e)}
+/* ===== SD ===== */
+const mxs=[20,50,100,200,500,1000,2000,5000,9999,9999],nm=()=>pick(["Budi","Sari","Dewi","Andi","Rina","Joko"]);
+const sd1=d=>{const m=mxs[d-1];let a=R(m>>2||5,m),b=R(2,m>>1);if(R(0,1))return nq(`${a} + ${b} = …`,a+b,`${a} + ${b} = ${a+b}`);if(a<b)[a,b]=[b,a];return nq(`${a} − ${b} = …`,a-b,`${a} − ${b} = ${a-b}`)};
+const sd2=d=>{const a=R(2,Math.min(9,2+d)),b=R(2,4+d);if(R(0,1))return nq(`${a} × ${b} = …`,a*b,`${a} × ${b} = ${a*b}`);return nq(`${a*b} ÷ ${a} = …`,b,`${a*b} ÷ ${a} = ${b} karena ${a} × ${b} = ${a*b}`)};
+const sd3=d=>{const n=pick([4,5,6,8,10,12]);let r,t;if(R(0,1)){const a=R(1,n-2),b=R(1,n-a-1);r=a+b;t=`${a}/${n} + ${b}/${n}`}else{const a=R(2,n-1),b=R(1,a-1);r=a-b;t=`${a}/${n} − ${b}/${n}`}const f=x=>`${x}/${n}`;return mk(`${t} = …`,f(r),[f(r+1),f(Math.max(1,r-1)),f(r+2),`${r}/${n*2}`],`Penyebut sama, jadi hitung pembilangnya saja: hasilnya ${f(r)}`)};
+const sd4=d=>{const s=R(2,3+d*2),t=R(2,3+d*2),k=R(0,3);if(k==0)return nq(`Persegi panjang ${s} cm × ${t} cm. Luasnya (cm²)?`,s*t,`Luas = p × l = ${s*t}`);if(k==1)return nq(`Keliling persegi panjang ${s} cm × ${t} cm (cm)?`,2*(s+t),`K = 2 × (p + l) = ${2*(s+t)}`);if(k==2)return nq(`Luas persegi dengan sisi ${s} cm (cm²)?`,s*s,`Luas = s × s = ${s*s}`);return nq(`Segitiga alas ${2*s} cm, tinggi ${t} cm. Luasnya (cm²)?`,s*t,`Luas = ½ × alas × tinggi = ${s*t}`)};
+const U=[["km","m",1000],["kg","g",1000],["jam","menit",60],["m","cm",100],["menit","detik",60]];
+const sd5=d=>{const [x,y,f]=pick(U),v=R(2,4+d);if(d>5&&R(0,1))return nq(`${v*f} ${y} = … ${x}`,v,`1 ${x} = ${f} ${y}, jadi ${v*f} ÷ ${f} = ${v}`);return nq(`${v} ${x} = … ${y}`,v*f,`1 ${x} = ${f} ${y}, jadi ${v} × ${f} = ${v*f}`)};
+const sd6=d=>{const k=R(0,3),n=nm();if(k==0){const a=R(3,9),b=R(4,9+d);return nq(`${n} punya ${a} kotak. Tiap kotak berisi ${b} kelereng. Berapa semua kelereng?`,a*b,`${a} × ${b} = ${a*b}`)}if(k==1){const a=R(3,9),b=R(3,9)+d;return nq(`${a*b} permen dibagi rata kepada ${a} anak. Tiap anak mendapat … permen`,b,`${a*b} ÷ ${a} = ${b}`)}if(k==2){const a=R(20,50)*d+50,b=R(10,40);return nq(`${n} punya ${a} stiker, lalu memberi ${b} stiker kepada adik. Sisa stiker?`,a-b,`${a} − ${b} = ${a-b}`)}const p=R(2,9)*500,q=R(2,6);return nq(`Satu pensil Rp${p}. ${n} membeli ${q} pensil. Total bayarnya (Rp)?`,p*q,`${p} × ${q} = ${p*q}`,500)};
+/* ===== SMP ===== */
+const pn=x=>x<0?`(−${-x})`:`${x}`;
+const sm1=d=>{const m=3+d*2,a=R(-m,m),b=R(-m,m),k=R(0,2);if(k==0)return nq(`${pn(a)} + ${pn(b)} = …`,a+b,`Jumlahkan dengan memperhatikan tanda: ${fm(a+b)}`);if(k==1)return nq(`${pn(a)} − ${pn(b)} = …`,a-b,`Kurang sama dengan tambah lawannya: ${fm(a-b)}`);const x=R(-9,9),y=R(-9,9);return nq(`${pn(x)} × ${pn(y)} = …`,x*y,`Tanda sama → positif, tanda beda → negatif: ${fm(x*y)}`)};
+const sm2=d=>{const x=R(-4,9),a=R(2,3+Math.ceil(d/2)),b=R(1,15)*(R(0,1)?1:-1),c=a*x+b;return nq(`${a}x ${b<0?"−":"+"} ${Math.abs(b)} = ${fm(c)}. Nilai x = …`,x,`${a}x = ${fm(c)} ${b<0?"+":"−"} ${Math.abs(b)} = ${fm(a*x)}, jadi x = ${fm(x)}`)};
+const sm3=d=>{const k=R(0,3);if(k==0){const a=R(2,5),b=R(2,5),t=R(2,9)*(a+b);return nq(`Uang Ani dan Budi dibagi ${a} : ${b}. Jika total Rp${t*1000}, bagian Ani (Rp)?`,t/(a+b)*a*1000,`Bagian Ani = ${a}/${a+b} × ${t*1000}`,1000)}if(k==1){const s=pick([100000,200000,500000]),c=R(2,9);return nq(`Pada peta berskala 1 : ${s}, jarak dua kota ${c} cm. Jarak sebenarnya (km)?`,c*s/100000,`${c} × ${s} = ${c*s} cm = ${c*s/100000} km`)}if(k==2){const p=pick([10,20,25,40,50]),N=pick([40,80,120,200,400]);return nq(`${p}% dari ${N} adalah …`,N*p/100,`${p}/100 × ${N} = ${N*p/100}`)}const H=R(2,9)*10000,p=pick([10,20,25,50]);return nq(`Harga baju Rp${H} diskon ${p}%. Harga yang dibayar (Rp)?`,H*(100-p)/100,`Bayar = ${100-p}% × ${H} = ${H*(100-p)/100}`,1000)};
+const T=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29]];
+const sm4=d=>{const k=R(0,3),[a,b,c]=pick(T),m=R(1,2);if(k==0)return nq(`Segitiga siku-siku dengan sisi tegak ${a*m} cm dan ${b*m} cm. Sisi miringnya (cm)?`,c*m,`√(${a*m}² + ${b*m}²) = ${c*m}`);if(k==1)return nq(`Sisi miring ${c*m} cm, satu sisi tegak ${a*m} cm. Sisi tegak lainnya (cm)?`,b*m,`√(${c*m}² − ${a*m}²) = ${b*m}`);const r=7*R(1,3);if(k==2)return nq(`Luas lingkaran berjari-jari ${r} cm (π = 22/7) dalam cm²?`,22*r*r/7,`L = π × r × r = 22/7 × ${r} × ${r} = ${22*r*r/7}`);return nq(`Keliling lingkaran berjari-jari ${r} cm (π = 22/7) dalam cm?`,44*r/7,`K = 2 × π × r = 2 × 22/7 × ${r} = ${44*r/7}`)};
+const sm5=d=>{const k=R(0,2);if(k==0){const a=[R(4,9),R(5,10),R(6,12),R(3,8)],s=a.reduce((x,y)=>x+y,0);a.push((5-s%5)%5+5*R(1,2));return nq(`Rata-rata dari data ${sh(a).join(", ")} adalah …`,(s+a[4])/5,`Jumlah data ${s+a[4]} ÷ 5 = ${(s+a[4])/5}`)}if(k==1){const a=[R(2,9),R(2,9),R(2,9),R(2,9),R(2,9)],s=[...a].sort((x,y)=>x-y);return nq(`Median dari data ${a.join(", ")} adalah …`,s[2],`Data terurut: ${s.join(", ")}. Nilai tengah = ${s[2]}`)}let r,b;do{r=R(1,6);b=R(2,7)}while(gcd(r,r+b)!=1);return mk(`Kantong berisi ${r} bola merah dan ${b} bola biru. Peluang terambil bola merah = …`,`${r}/${r+b}`,[`${b}/${r+b}`,`${r}/${b}`,`1/${r+b}`,`${r+1}/${r+b}`],`Peluang = banyak merah ÷ semua bola = ${r}/${r+b}`)};
+const sm6=d=>pick([sm1,sm2,sm3,sm4,sm5])(10);
+/* ===== SMA ===== */
+const sa1=d=>{const a=R(2,5),m=R(2,6),n=R(2,6),k=R(0,4);if(k==0)return nq(`${a}${sup(m)} × ${a}${sup(n)} = ${a}ᵖ. Nilai p = …`,m+n,`Basis sama: pangkat dijumlahkan, ${m} + ${n} = ${m+n}`);if(k==1)return nq(`(${a}${sup(m)})${sup(n)} = ${a}ᵖ. Nilai p = …`,m*n,`Pangkat dikalikan: ${m} × ${n} = ${m*n}`);if(k==2){const b=R(2,5),e=R(2,4);return nq(`log${sub(b)} ${b**e} = …`,e,`${b}${sup(e)} = ${b**e}, jadi log${sub(b)} ${b**e} = ${e}`)}if(k==3){const b=pick([2,3]),p=R(1,4),q=R(1,3);return nq(`log${sub(b)} ${b**p} + log${sub(b)} ${b**q} = …`,p+q,`${p} + ${q} = ${p+q}`)}return mk(`${a}${sup(-n)} = …`,`1/${a**n}`,[`−${a**n}`,`1/${a*n}`,`${a**n}`,`−1/${a**n}`],`Pangkat negatif = kebalikan: 1/${a}${sup(n)} = 1/${a**n}`)};
+const sa2=d=>{let p,q;do{p=R(-6,8);q=R(-6,8)}while(!p||!q||p+q==0||p==q);const B=-(p+q),C=p*q,eq=`x² ${B<0?"−":"+"} ${Math.abs(B)}x ${C<0?"−":"+"} ${Math.abs(C)} = 0`,k=d>5?R(0,2):0;if(k==1)return nq(`Jumlah akar-akar ${eq} adalah …`,p+q,`Jumlah akar = −b/a = ${fm(p+q)}`);if(k==2)return nq(`Hasil kali akar-akar ${eq} adalah …`,C,`Hasil kali = c/a = ${fm(C)}`);return nq(`Akar terbesar dari ${eq} adalah …`,Math.max(p,q),`Faktorkan: akar-akarnya ${fm(p)} dan ${fm(q)}`)};
+const TR=[["sin 30°","1/2"],["sin 45°","½√2"],["sin 60°","½√3"],["cos 30°","½√3"],["cos 45°","½√2"],["cos 60°","1/2"],["tan 45°","1"],["tan 30°","⅓√3"],["tan 60°","√3"],["sin 90°","1"],["cos 90°","0"],["cos 0°","1"],["sin 150°","1/2"],["cos 120°","−1/2"],["sin 120°","½√3"],["cos 135°","−½√2"],["sin 210°","−1/2"],["tan 135°","−1"],["sin 30° + cos 60°","1"],["sin 60° × cos 30°","3/4"],["sin 45° × cos 45°","1/2"]],VAL=["0","1/2","½√2","½√3","1","−1/2","−½√2","⅓√3","√3","−1","3/4"];
+const sa3=d=>{const [t,a]=pick(TR.slice(0,d<6?13:d<8?18:21));return mk(`Nilai ${t} = …`,a,sh(VAL).slice(0,6),`Gunakan sudut istimewa dan sudut berelasi: ${t} = ${a}`)};
+const sa4=d=>{const a=R(1,9),b=R(2,6),n=R(5,10+d),k=R(0,3);if(k==0)return nq(`Barisan aritmetika: ${a}, ${a+b}, ${a+2*b}, … Suku ke-${n} = …`,a+(n-1)*b,`Un = a + (n−1)b = ${a} + ${n-1}×${b} = ${a+(n-1)*b}`);if(k==1){const m=2*R(3,8);return nq(`Barisan aritmetika: ${a}, ${a+b}, ${a+2*b}, … Jumlah ${m} suku pertama = …`,m/2*(2*a+(m-1)*b),`Sn = n/2 × (2a + (n−1)b) = ${m/2*(2*a+(m-1)*b)}`)}if(k==2){const r=R(2,3),n2=R(3,6);return nq(`Barisan geometri: ${a}, ${a*r}, ${a*r*r}, … Suku ke-${n2} = …`,a*r**(n2-1),`Un = a × r^(n−1) = ${a} × ${r}^${n2-1} = ${a*r**(n2-1)}`)}return nq(`Pada barisan aritmetika, U₃ = ${a+2*b} dan U₇ = ${a+6*b}. Beda barisan = …`,b,`(U₇ − U₃) ÷ 4 = ${4*b} ÷ 4 = ${b}`)};
+const sa5=d=>{const n=R(5,6+Math.ceil(d/2)),r=R(2,3),k=R(0,3);if(k==0)return nq(`Dari ${n} siswa dipilih ${r} orang sebagai perwakilan. Banyak cara = …`,Cb(n,r),`C(${n},${r}) = ${Cb(n,r)}`);if(k==1)return nq(`Dari ${n} siswa dipilih ${r==2?"ketua dan wakil":"ketua, wakil, dan sekretaris"}. Banyak susunan = …`,Pm(n,r),`P(${n},${r}) = ${Pm(n,r)} (urutan diperhatikan)`);if(k==2){const m=R(4,7);return nq(`${m}! = …`,fa(m),`${m}! = ${fa(m)}`)}const s=R(4,10),w=6-Math.abs(s-7);return nq(`Dua dadu dilempar. Banyak kejadian jumlah mata dadu ${s} = …`,w,`Ada ${w} pasangan mata dadu berjumlah ${s}`)};
+const sa6=d=>{const k=R(0,2);if(k==0){const a=R(1,5),n=R(2,3),x=R(1,4),b=R(1,9)*(R(0,1)?1:-1),v=a*n*x**(n-1)+b;return nq(`f(x) = ${a}x${sup(n)} ${b<0?"−":"+"} ${Math.abs(b)}x. Nilai f′(${x}) = …`,v,`f′(x) = ${a*n}x${n==3?"²":""} ${b<0?"−":"+"} ${Math.abs(b)}, lalu masukkan x = ${x}: ${fm(v)}`)}if(k==1){const a=R(2,9);return nq(`lim x→${a} (x² − ${a*a})/(x − ${a}) = …`,2*a,`Faktorkan: (x−${a})(x+${a})/(x−${a}) = x + ${a} → ${2*a}`)}const x=R(1,5),a=R(2,6),b=R(1,9);return nq(`lim x→${x} (${a}x + ${b}) = …`,a*x+b,`Substitusi x = ${x}: ${a}×${x} + ${b} = ${a*x+b}`)};
+/* ===== DATA ===== */
+const J={
+SD:{nm:"SD · Negeri Angka Ceria",av:["🐒","🦌","🦜","🐘","🐯","🦦"],mon:"👾",isl:[["Sumatra","🐘","Penjumlahan & pengurangan",sd1],["Jawa","🌋","Perkalian & pembagian",sd2],["Kalimantan","🦧","Pecahan",sd3],["Sulawesi","🏝️","Bangun datar",sd4],["Bali","🛕","Satuan ukuran",sd5],["Papua","🦅","Soal cerita · bos akhir",sd6]]},
+SMP:{nm:"SMP · Kepulauan Misteri Aljabar",av:["🧭","🏴‍☠️","🦊","🧗","🧙","🐙"],mon:"🦂",isl:[["Sumatra","🌴","Bilangan bulat",sm1],["Jawa","🗝️","Aljabar & persamaan linear",sm2],["Kalimantan","🌳","Perbandingan, skala & persen",sm3],["Sulawesi","📐","Pythagoras & lingkaran",sm4],["Bali","🎲","Statistika & peluang",sm5],["Papua","🏴‍☠️","Campuran HOTS · bos akhir",sm6]]},
+SMA:{nm:"SMA · Benua Logika",av:["🧑‍🔬","🤖","🛰️","🔭","🧬","🚀"],mon:"🐉",isl:[["Sumatra","🧪","Eksponen & logaritma",sa1],["Jawa","📈","Persamaan kuadrat",sa2],["Kalimantan","📡","Trigonometri",sa3],["Sulawesi","🔢","Barisan & deret",sa4],["Bali","🎰","Kombinatorik & peluang",sa5],["Papua","🏰","Limit & turunan · benteng terakhir",sa6]]}};
+const BAD={first:["🎯","Langkah pertama"],star3:["🌟","Pemburu bintang"],isl1:["🏝️","Penakluk pulau"],coin100:["💰","Juragan koin"],streak3:["🔥","3 hari beruntun"],all:["👑","Raja Nusantara"]};
+/* ===== STATE ===== */
+const KEY="mathquest_nusantara_v1";
+let st={name:"",j:"SD",av:"🐒",coins:0,earned:0,xp:0,p:{SD:{},SMP:{},SMA:{}},b:[],streak:0,last:"",day:{}},mute=false,selJ="SD",selAv="🐒";
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.p)st=Object.assign(st,s)}catch(e){}
+st.inv=st.inv||{shield:0,swap:0};st.own=st.own||[];st.wk=st.wk||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const today=()=>new Date().toISOString().slice(0,10);
+function tick(){const t=today();if(st.last!=t){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);st.streak=st.last==y?st.streak+1:1;st.last=t;st.day={d:t,plays:0,got:0}}if(!st.day||st.day.d!=t)st.day={d:t,plays:0,got:0};save()}
+let AC;function bp(f,t){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.07;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(t||.12))}catch(e){}}
+function go(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id==id));document.body.dataset.t=id=="home"?"":st.j;$("#nav").style.display=["map","lvls","shop","prof"].includes(id)?"flex":"none";document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.g==(id=="lvls"?"map":id)));scrollTo(0,0)}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const stars=(j,i,l)=>(st.p[j]||{})[i+"-"+l]||0;
+const islOpen=i=>i==0||stars(st.j,i-1,10)>0,lvOpen=(i,l)=>islOpen(i)&&(l==1||stars(st.j,i,l-1)>0);
+const totalStars=()=>Object.values(st.p[st.j]).reduce((a,b)=>a+b,0);
+/* ===== HOME ===== */
+function homeUI(){$("#jj").innerHTML=Object.keys(J).map(k=>`<button class="jj ${k==selJ?"sel":""}" data-j="${k}"><b>${k}</b><small>${J[k].nm.split("· ")[1]}</small></button>`).join("");$("#avs").innerHTML=J[selJ].av.map(a=>`<button class="av ${a==selAv?"sel":""}" data-a="${a}">${a}</button>`).join("")}
+$("#jj").onclick=e=>{const b=e.target.closest("[data-j]");if(!b)return;selJ=b.dataset.j;selAv=J[selJ].av[0];homeUI()};
+$("#avs").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;selAv=b.dataset.a;homeUI()};
+$("#go").onclick=()=>{const n=$("#nm").value.trim();if(!n){$("#nm").focus();$("#nm").placeholder="Isi namamu dulu ya";return}st.name=n;st.j=selJ;st.av=selAv;save();showMap()};
+/* ===== MAP ===== */
+function showMap(){tick();const I=J[st.j].isl;$("#mnm").textContent=st.av+" "+st.name;$("#mjd").textContent=J[st.j].nm;$("#pco").textContent="🪙 "+st.coins;$("#pst").textContent="⭐ "+totalStars();$("#psk").textContent="🔥 "+st.streak+" hari";$("#xpb").firstElementChild.style.width=(st.xp%200)/2+"%";$("#xpl").textContent="Lv "+(1+Math.floor(st.xp/200));
+const pl=Math.min(3,st.day.plays);$("#mis").innerHTML=`<b>Misi harian:</b> selesaikan 3 level (${pl}/3) ${st.day.got?"✅ bonus 20 koin diterima":"→ bonus 20 koin"}<div class="prog"><i style="width:${pl/3*100}%"></i></div>`;
+$("#isls").innerHTML=I.map((x,i)=>{const o=islOpen(i),d=[...Array(10).keys()].filter(l=>stars(st.j,i,l+1)>0).length;return `<button class="isl ${i%2?"r":""} ${o?"":"lock"}" data-i="${i}" ${o?"":"aria-disabled=true"}><span class="em">${o?x[1]:"🔒"}</span><span style="flex:1"><b>Pulau ${x[0]}</b><small>${x[2]}</small><div class="prog"><i style="width:${d*10}%"></i></div><small>${d}/10 level</small></span></button>`}).join("");go("map")}
+$("#isls").onclick=e=>{const b=e.target.closest(".isl");if(!b)return;const i=+b.dataset.i;if(!islOpen(i)){bp(180,.25);b.classList.add("pop");return}showLvls(i)};
+$("#bmute").onclick=e=>{mute=!mute;e.currentTarget.textContent=mute?"🔇":"🔊"};
+$("#bback").onclick=()=>{selJ=st.j;selAv=st.av;$("#nm").value=st.name;homeUI();go("home")};
+$("#bprof").onclick=showProf;
+/* ===== LEVELS ===== */
+let cur={};
+function showLvls(i){cur.i=i;const x=J[st.j].isl[i];$("#ltt").textContent=`${x[1]} Pulau ${x[0]}`;$("#lsub").textContent=x[2];$("#lgrid").innerHTML=[...Array(10).keys()].map(k=>{const l=k+1,o=lvOpen(i,l),s=stars(st.j,i,l);return `<button class="lv ${l==10?"boss":""}" data-l="${l}" ${o?"":"disabled"}>${o?(l==10?"⚔️":l):"🔒"}<small>${s?"⭐".repeat(s):(l==10?"Bos":"")}</small></button>`}).join("");go("lvls")}
+$("#lgrid").onclick=e=>{const b=e.target.closest(".lv");if(b&&!b.disabled)start(cur.i,+b.dataset.l)};
+$("#lback").onclick=showMap;
+/* ===== QUIZ ===== */
+let Q,qi,lives,wrong,okc,tm,tl,hinted,done,armed=false;
+function start(i,l){cur={i,l};const g=J[st.j].isl[i][3],n=l==10?8:5;Q=[];const seen=new Set();let k=0;while(Q.length<n&&k++<300){const q=g(l);if(!seen.has(q.q)){seen.add(q.q);Q.push(q)}}const wk=st.wk[st.j+i]||0;if(wk>=3){const q=g(Math.max(1,l-3));q.e="📘 Latihan tambahan: "+q.e;Q.unshift(q);st.wk[st.j+i]=0}qi=0;lives=3;wrong=0;okc=0;armed=false;$("#mon").textContent=l==10?"🐉":J[st.j].mon;go("quiz");ask()}
+function lifeUI(){$("#lv").textContent="❤️".repeat(lives)+"🖤".repeat(3-lives);$("#qc").textContent="🪙 "+st.coins;$("#hp").style.width=(Q.length-okc)/Q.length*100+"%"}
+function ask(){hinted=false;done=false;const q=Q[qi];$("#qn").textContent=`Soal ${qi+1}/${Q.length}`;lifeUI();$("#qt").textContent=q.q;$("#ops").innerHTML=q.o.map((o,i)=>`<button class="op" data-i="${i}">${fm(o)}</button>`).join("");$("#fb").innerHTML="";$("#hint").disabled=false;$("#sw").textContent="🔁 "+st.inv.swap;$("#sd").textContent=armed?"🛡️ aktif":"🛡️ "+st.inv.shield;tl=35;clearInterval(tm);tm=setInterval(()=>{tl-=.1;$("#bar").style.width=Math.max(0,tl/35*100)+"%";if(tl<=0)ans(-1)},100)}
+$("#ops").onclick=e=>{const b=e.target.closest(".op");if(b&&!b.disabled)ans(+b.dataset.i)};
+function ans(i){clearInterval(tm);done=true;const q=Q[qi],bs=[...document.querySelectorAll(".op")];bs.forEach(b=>b.disabled=true);$("#hint").disabled=true;bs[q.c].classList.add("ok");if(i==q.c){okc++;bp(660);lifeUI();qi++;setTimeout(nx,650)}else{if(i>=0)bs[i].classList.add("no");bp(200,.3);const sv=armed;if(armed){armed=false}else{lives--;wrong++;st.wk[st.j+cur.i]=(st.wk[st.j+cur.i]||0)+1;save()}lifeUI();$("#fb").innerHTML=`<div class="ex">${i<0?"⏰ Waktu habis. ":(sv?"🛡️ Perisai menyelamatkanmu! ":"❌ Belum tepat. ")}💡 ${q.e}</div><button class="btn" id="nxb">Lanjut</button>`;$("#nxb").onclick=()=>{qi++;nx()}}}
+function nx(){if(lives<=0)return fin(false);if(qi>=Q.length)return fin(true);ask()}
+$("#hint").onclick=()=>{if(hinted)return;if(st.coins<5){$("#fb").innerHTML='<div class="ex">Koin belum cukup. Selesaikan level untuk mendapat koin.</div>';return}st.coins-=5;save();hinted=true;$("#hint").disabled=true;const q=Q[qi];let n=0;document.querySelectorAll(".op").forEach((b,i)=>{if(i!=q.c&&n<2){b.classList.add("hide");b.disabled=true;n++}});lifeUI()};
+$("#qx").onclick=()=>{clearInterval(tm);showLvls(cur.i)};
+/* ===== RESULT ===== */
+function fin(w){clearInterval(tm);const l=cur.l,i=cur.i,boss=l==10,s=w?(wrong==0?3:wrong==1?2:1):0,key=i+"-"+l,had=stars(st.j,i,10)>0;
+let coins=okc*2+s*5+(w&&boss?30:0),extra="",nb=[];
+if(s>stars(st.j,i,l))st.p[st.j][key]=s;
+st.day.plays++;if(st.day.plays>=3&&!st.day.got){st.day.got=1;coins+=20;extra+="<p>🎯 Misi harian selesai! Bonus 20 koin.</p>"}
+if(w&&boss&&!had){const c=R(20,60);coins+=c;extra+=`<p class="big pop" style="font-size:44px">🎁</p><p style="text-align:center"><b>Peti harta karun pulau terbuka!</b> +${c} koin. Cek sertifikatmu di profil 🏅</p>`}
+st.coins+=coins;st.earned+=coins;st.xp+=okc*10;
+const give=k=>{if(!st.b.includes(k)){st.b.push(k);nb.push(k)}};
+if(w)give("first");if(s==3)give("star3");if(w&&boss)give("isl1");if(st.earned>=100)give("coin100");if(st.streak>=3)give("streak3");if([0,1,2,3,4,5].every(k=>stars(st.j,k,10)>0))give("all");save();
+const nxt=w&&l<10;bp(w?880:150,.3);
+$("#res").innerHTML=`<div class="card"><div class="big pop">${w?(s==3?"🏆":"🎉"):"💪"}</div><h2 style="text-align:center">${w?"Level selesai!":"Coba lagi, kamu pasti bisa!"}</h2><p style="text-align:center;font-size:30px">${w?"⭐".repeat(s)+"☆".repeat(3-s):"Nyawa habis"}</p><p style="text-align:center">Benar ${okc} dari ${Q.length} · <b>+${coins} 🪙</b> · +${okc*10} XP</p>${extra}${nb.length?`<p style="text-align:center"><b>Lencana baru:</b> ${nb.map(k=>BAD[k][0]+" "+BAD[k][1]).join(", ")}</p>`:""}<div style="text-align:center"><button class="btn" id="r1">${nxt?"Level berikutnya":"Ulangi level"}</button><button class="btn alt" id="r2">${nxt?"Ulangi":"Pilih level"}</button><button class="btn alt" id="r3">Peta</button></div></div>`;
+$("#r1").onclick=()=>nxt?start(i,l+1):start(i,l);$("#r2").onclick=()=>nxt?start(i,l):showLvls(i);$("#r3").onclick=showMap;go("res")}
+/* ===== PROFIL & SERTIFIKAT ===== */
+function sstat(j){const p=st.p[j]||{},e=Object.values(p).filter(v=>v>0),isl=[0,1,2,3,4,5].filter(i=>p[i+"-10"]>0).length,avg=e.length?e.reduce((a,b)=>a+b,0)/e.length:0;return{isl,avg,pct:Math.round(avg/3*100)}}
+const TIER=[["Penjelajah","🥉","Selesaikan 1 pulau",s=>s.isl>=1],["Petualang Hebat","🥈","3 pulau, rata-rata ≥ 2 bintang",s=>s.isl>=3&&s.avg>=2],["Master Matematika","🥇","Semua 6 pulau, skor ≥ 80%",s=>s.isl>=6&&s.pct>=80]];
+function showProf(){const lv=1+Math.floor(st.xp/200);$("#pinfo").innerHTML=`<div class="big" style="font-size:44px">${st.av}</div><h3 style="text-align:center">${esc(st.name)}</h3><p style="text-align:center;color:var(--mut)">${J[st.j].nm}<br>Level petualang ${lv} · ${st.xp} XP · 🪙 ${st.coins} · ⭐ ${totalStars()}</p>`;
+$("#pbd").innerHTML=Object.keys(BAD).map(k=>`<div class="${st.b.includes(k)?"":"off"}"><span>${BAD[k][0]}</span>${BAD[k][1]}</div>`).join("");
+const s=sstat(st.j);$("#pcert").innerHTML=TIER.map((t,n)=>{const ok=t[3](s);return `<div class="card row" style="justify-content:space-between"><div><b>${t[1]} ${t[0]}</b><br><small style="color:var(--mut)">${t[2]}</small></div>${ok?`<button class="btn" data-t="${n}">Lihat</button>`:"<span>🔒</span>"}</div>`}).join("")+`<p style="color:var(--mut);font-size:14px">Sertifikat juara mingguan menyusul bersama papan peringkat.</p>`;go("prof")}
+$("#pcert").onclick=e=>{const b=e.target.closest("[data-t]");if(b)cert(+b.dataset.t)};
+$("#pback").onclick=showMap;
+function hash(s){let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36).toUpperCase().padStart(7,"0")}
+function cert(n){const s=sstat(st.j),t=TIER[n],c=document.createElement("canvas");c.width=1200;c.height=850;const x=c.getContext("2d"),tgl=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}),kode="MQN-"+hash(st.name+st.j+n+s.isl);
+let g=x.createLinearGradient(0,0,1200,850);g.addColorStop(0,"#fffaf0");g.addColorStop(1,"#e9f3ff");x.fillStyle=g;x.fillRect(0,0,1200,850);
+x.strokeStyle="#c9962b";x.lineWidth=14;x.strokeRect(30,30,1140,790);x.lineWidth=3;x.strokeRect(52,52,1096,746);
+x.textAlign="center";x.fillStyle="#1d3557";x.font="bold 30px Georgia";x.fillText("MATHQUEST NUSANTARA",600,120);
+x.font="bold 72px Georgia";x.fillStyle="#c9962b";x.fillText("SERTIFIKAT",600,215);
+x.fillStyle="#1d3557";x.font="26px Georgia";x.fillText("diberikan kepada",600,290);
+let fs=70;x.font=`bold ${fs}px Georgia`;while(x.measureText(st.name).width>980&&fs>28){fs-=4;x.font=`bold ${fs}px Georgia`}x.fillText(st.name,600,380);
+x.strokeStyle="#c9962b";x.lineWidth=2;x.beginPath();x.moveTo(250,405);x.lineTo(950,405);x.stroke();
+x.font="28px Georgia";x.fillText("atas keberhasilannya meraih predikat",600,470);
+x.font="bold 56px Georgia";x.fillStyle="#e05a1a";x.fillText(t[0],600,545);
+x.fillStyle="#1d3557";x.font="26px Georgia";x.fillText(`Jenjang ${st.j} · ${s.isl} pulau selesai · skor ${s.pct}%`,600,605);
+x.fillText(tgl,600,665);
+x.font="22px Georgia";x.fillText("Kode keaslian: "+kode,600,745);
+x.font="bold 22px Georgia";x.fillText("Kurniapedia",600,785);
+x.font="64px serif";x.fillText(t[1],130,190);x.fillText(t[1],1070,190);
+const u=c.toDataURL("image/png");$("#mimg").src=u;$("#mdl").href=u;$("#mdl").download=`sertifikat-${t[0].replace(/ /g,"-")}-${st.name.replace(/\W+/g,"-")}.png`;$("#mtt").innerHTML=`<b>${t[1]} ${t[0]}</b>`;$("#mod").classList.add("on")}
+$("#mcl").onclick=()=>$("#mod").classList.remove("on");
+/* ===== MULAI ===== */
+/* ===== TOKO & ITEM ===== */
+const SHOP=[["🦄",60],["🐲",90],["🦁",90],["🥷",120],["🛸",150],["👑",200]];
+function showShop(){const o=st.own;$("#shopc").innerHTML=`<h2>Toko</h2><p><span class="pill">🪙 ${st.coins}</span></p><div class="card row" style="justify-content:space-between"><div><b>🛡️ Perisai</b><br><small style="color:var(--mut)">Kebal dari 1 kesalahan · punya ${st.inv.shield}</small></div><button class="btn" data-k="shield">30 🪙</button></div><div class="card row" style="justify-content:space-between"><div><b>🔁 Ganti soal</b><br><small style="color:var(--mut)">Tukar soal yang sulit · punya ${st.inv.swap}</small></div><button class="btn" data-k="swap">15 🪙</button></div><h3>Karakter spesial</h3><div class="g2">`+SHOP.map(([a,p])=>`<div class="card" style="text-align:center"><div class="big" style="font-size:42px">${a}</div>${o.includes(a)?`<button class="btn ${st.av==a?"alt":""}" data-k="use:${a}">${st.av==a?"Dipakai":"Pakai"}</button>`:`<button class="btn" data-k="buy:${a}">${p} 🪙</button>`}</div>`).join("")+"</div>";go("shop")}
+$("#shopc").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;if(k=="shield"||k=="swap"){const p=k=="shield"?30:15;if(st.coins<p){bp(180,.25);return}st.coins-=p;st.inv[k]++}else{const[a,v]=k.split(":");if(a=="buy"){const p=SHOP.find(x=>x[0]==v)[1];if(st.coins<p){bp(180,.25);return}st.coins-=p;st.own.push(v)}st.av=v}save();bp(660);showShop()};
+$("#sd").onclick=()=>{if(done||armed||st.inv.shield<1)return;st.inv.shield--;armed=true;save();$("#sd").textContent="🛡️ aktif"};
+$("#sw").onclick=()=>{if(done||st.inv.swap<1)return;st.inv.swap--;save();Q[qi]=J[st.j].isl[cur.i][3](cur.l);ask()};
+$("#nav").onclick=e=>{const b=e.target.closest("button");if(b)({map:showMap,shop:showShop,prof:showProf})[b.dataset.g]()};
+try{if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+homeUI();if(st.name)showMap();
+</script>
+</body>
+</html>
