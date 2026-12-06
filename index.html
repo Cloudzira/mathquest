@@ -545,6 +545,121 @@ if(k==2)return nq(`Luas selimut kerucut berjari-jari ${r} cm dan garis pelukis $
 if(k==3)return nq(`Luas permukaan bola berjari-jari ${r} cm (π = 22/7) dalam cm²?`,616*q*q,`4πr² = 4 × 22/7 × ${r}² = ${616*q*q}`);
 if(k==4){const [x,v]=pick([[21,38808],[42,310464]]);return nq(`Volume bola berjari-jari ${x} cm (π = 22/7) dalam cm³?`,v,`V = ⁴⁄₃ π r³ = ${v}`,100)}
 return nq(`Volume tabung berjari-jari ${r} cm dan tinggi ${t} cm (π = 22/7) dalam cm³?`,154*q*q*t,`V = π r² t = 22/7 × ${r}² × ${t} = ${154*q*q*t}`)};
+/* ===== SMA KELAS 10 (FASE E) ===== */
+const R3=[[1,1,1],[1,-1,1],[1,1,-1],[2,1,1],[1,2,-1],[1,-1,2],[2,-1,1],[1,1,2]];
+const det3=m=>m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);
+const e3=(r,c)=>r.map((a,i)=>{const ab=Math.abs(a);return(i?(a<0?" − ":" + "):(a<0?"−":""))+(ab==1?"":ab)+"xyz"[i]}).join("")+" = "+fm(c);
+const log10=d=>{const k=R(0,5),b=pick([2,3,5]),n=R(2,5),m=R(1,3),L=`log${sub(b)}`;
+if(k==0)return nq(`${b}^x = ${b**n}. Nilai x = …`,n,`${b}${sup(n)} = ${b**n}, jadi x = ${n}`);
+if(k==1)return nq(`${L} ${b**(n+m)} − ${L} ${b**m} = …`,n,`${L} (${b**(n+m)} ÷ ${b**m}) = ${L} ${b**n} = ${n}`);
+if(k==2)return nq(`log ${10**n} + log ${10**m} = … (basis 10)`,n+m,`${n} + ${m} = ${n+m}`);
+if(k==3){const t=R(2,5);return nq(`Populasi bakteri 100 menjadi dua kali lipat setiap jam. Setelah ${t} jam populasinya …`,100*2**t,`100 × 2${sup(t)} = ${100*2**t}`,100)}
+if(k==4)return nq(`Jika ${L} x = ${n}, maka x = …`,b**n,`x = ${b}${sup(n)} = ${b**n}`);
+return nq(`f(x) = ${b}^x. Nilai f(${n}) = …`,b**n,`f(${n}) = ${b}${sup(n)} = ${b**n}`)};
+const spl3=d=>{let M;do M=sh(R3).slice(0,3);while(!det3(M));const x=R(1,6),y=R(1,6),z=R(1,6),c=M.map(r=>r[0]*x+r[1]*y+r[2]*z),k=R(0,3);return nq(`${M.map((r,i)=>e3(r,c[i])).join("; ")}. Nilai ${["x","y","z","x + y + z"][k]} = …`,[x,y,z,x+y+z][k],`Eliminasi bertahap diperoleh x = ${x}, y = ${y}, z = ${z}`)};
+const ptd10=d=>{const a=R(-4,6)||2,b=R(2,7),k=R(0,2),e=`|x ${a<0?"+":"−"} ${Math.abs(a)}|`;
+if(k==0)return mk(`Penyelesaian ${e} < ${b} adalah …`,`${a-b} < x < ${a+b}`,[`x < ${a-b} atau x > ${a+b}`,`${-b} < x < ${b}`,`${a-b} < x < ${a}`,`${b-a} < x < ${a+b}`],`${e} < ${b} berarti ${fm(-b)} < x ${a<0?"+":"−"} ${Math.abs(a)} < ${b}, sehingga ${fm(a-b)} < x < ${fm(a+b)}`);
+if(k==1)return mk(`Penyelesaian ${e} > ${b} adalah …`,`x < ${a-b} atau x > ${a+b}`,[`${a-b} < x < ${a+b}`,`x < ${-b} atau x > ${b}`,`x < ${a+b} atau x > ${a-b}`,`x < ${a-b}`],`${e} > ${b} berarti x ${a<0?"+":"−"} ${Math.abs(a)} < ${-b} atau > ${b}`);
+return mk(`Penyelesaian ${e} = ${b} adalah x = …`,`${a-b} atau ${a+b}`,[`${-a-b} atau ${-a+b}`,`${a-b} atau ${b-a}`,`${a+b}`,`${b-a} atau ${a+b}`],`x ${a<0?"+":"−"} ${Math.abs(a)} = ${b} atau x ${a<0?"+":"−"} ${Math.abs(a)} = ${-b}`)};
+const kuad10=d=>{let p,q;do{p=nz(1,6);q=nz(1,6)}while(p==q||p+q==0);const a=R(2,4),k=R(0,2),eq=`${a}x² ${-a*(p+q)<0?"−":"+"} ${Math.abs(a*(p+q))}x ${a*p*q<0?"−":"+"} ${Math.abs(a*p*q)} = 0`;
+if(k==0)return nq(`Jumlah akar-akar ${eq} adalah …`,p+q,`x₁ + x₂ = −b/a = ${fm(a*(p+q))}/${a} = ${fm(p+q)}`);
+if(k==1)return nq(`Hasil kali akar-akar ${eq} adalah …`,p*q,`x₁ · x₂ = c/a = ${fm(a*p*q)}/${a} = ${fm(p*q)}`);
+return nq(`Selisih positif akar-akar ${eq} adalah …`,Math.abs(p-q),`Akar-akarnya ${fm(p)} dan ${fm(q)}; selisihnya ${Math.abs(p-q)}`)};
+const trg10=d=>{const k=R(0,4),[a,b,c]=pick(T),m=R(1,3),u=R(2,9);
+if(k==0){const f=pick([["sin",sf(a,c),[sf(b,c),sf(a,b),sf(c,a),sf(b,a)]],["cos",sf(b,c),[sf(a,c),sf(b,a),sf(c,b),sf(a,b)]],["tan",sf(a,b),[sf(b,a),sf(a,c),sf(b,c),sf(c,a)]]]);return mk(`Segitiga siku-siku bersisi ${a*m}, ${b*m}, dan ${c*m} (sisi miring ${c*m}). Sudut α berada di depan sisi ${a*m}. Nilai ${f[0]} α = …`,f[1],f[2],`sin = depan/miring, cos = samping/miring, tan = depan/samping`)}
+if(k==1)return nq(`Segitiga siku-siku bersudut 30° dengan sisi miring ${2*u} cm. Panjang sisi di depan sudut 30° (cm)?`,u,`sin 30° = ½, jadi sisi depan = ½ × ${2*u} = ${u}`);
+if(k==2)return nq(`Dari jarak ${u} m, sudut elevasi puncak menara 45°. Tinggi menara (m)?`,u,`tan 45° = 1, jadi tinggi = jarak = ${u}`);
+if(k==3)return nq(`Tangga ${2*u} m bersandar membentuk sudut 30° dengan tanah. Tinggi ujung tangga (m)?`,u,`Tinggi = ${2*u} × sin 30° = ${u}`);
+return nq(`Tangga ${2*u} m bersandar membentuk sudut 60° dengan tanah. Jarak kaki tangga ke dinding (m)?`,u,`Jarak = ${2*u} × cos 60° = ${u}`)};
+const brs10=d=>{const k=R(0,3),a=R(1,6),b=R(2,6);
+if(k==0){const m=R(2,5),n=2*m+1;return nq(`Barisan aritmetika memiliki ${n} suku dengan suku pertama ${a} dan suku terakhir ${a+2*m*b}. Suku tengahnya …`,a+m*b,`Suku tengah = (${a} + ${a+2*m*b}) ÷ 2 = ${a+m*b}`)}
+if(k==1){const r=R(2,3),n=R(3,5);return nq(`Jumlah ${n} suku pertama deret geometri ${a} + ${a*r} + ${a*r*r} + … adalah …`,a*(r**n-1)/(r-1),`Sn = a(rⁿ − 1)/(r − 1) = ${a}(${r**n} − 1)/${r-1} = ${a*(r**n-1)/(r-1)}`)}
+if(k==2){const n=R(5,15);return nq(`Barisan aritmetika ${a}, ${a+b}, ${a+2*b}, … Bilangan ${a+(n-1)*b} adalah suku ke-…`,n,`${a} + (n − 1) × ${b} = ${a+(n-1)*b}, sehingga n = ${n}`)}
+const f=4*R(1,5);return nq(`Jumlah deret geometri tak hingga ${f} + ${f/2} + ${f/4} + … adalah …`,2*f,`S∞ = a/(1 − r) = ${f}/(1 − ½) = ${2*f}`)};
+const vek10=d=>{const k=R(0,3),a=nz(1,6),b=nz(1,6),c=nz(1,6),e=nz(1,6),P=(u,v)=>`(${u}, ${v})`;if(a==c||b==e||a==-c||b==-e)return vek10(d);
+if(k==0)return mk(`A${P(fm(a),fm(b))} dan B${P(fm(c),fm(e))}. Vektor AB = …`,P(c-a,e-b),[P(a-c,b-e),P(a+c,b+e),P(c-a,b-e),P(a-c,e-b)],`AB = B − A = (${fm(c)} − ${pn(a)}, ${fm(e)} − ${pn(b)})`);
+if(k==1){const m=R(2,4);return mk(`u = ${P(fm(a),fm(b))}. Vektor ${m}u = …`,P(m*a,m*b),[P(a+m,b+m),P(m*a,b),P(a,m*b),P(-m*a,-m*b)],`Kalikan tiap komponen dengan ${m}`)}
+if(k==2)return mk(`u = ${P(fm(a),fm(b))} dan v = ${P(fm(c),fm(e))}. Vektor u + v = …`,P(a+c,b+e),[P(a-c,b-e),P(a*c,b*e),P(a+c,b-e),P(c-a,e-b)],`Jumlahkan komponen yang bersesuaian`);
+const [p,q,r]=pick(T),m=R(1,2);return nq(`Panjang vektor w = (${p*m}, ${q*m}) adalah …`,r*m,`|w| = √(${p*m}² + ${q*m}²) = ${r*m}`)};
+const pel10=d=>{const k=R(0,3);
+if(k==0){const n=R(30,60),a=R(15,n-10),b=R(10,n-10),bo=R(2,Math.min(a,b)-1);if(a+b-bo>n)return pel10(d);return nq(`Dari ${n} siswa, ${a} suka matematika, ${b} suka fisika, dan ${bo} suka keduanya. Banyak siswa yang suka paling sedikit satu pelajaran …`,a+b-bo,`${a} + ${b} − ${bo} = ${a+b-bo}`)}
+if(k==1){const n=pick([60,120,180,240]),[t,f]=pick([["angka 6",6],["angka genap",2],["angka kurang dari 3",3]]);return nq(`Sebuah dadu dilempar ${n} kali. Frekuensi harapan muncul ${t} adalah …`,n/f,`Fh = peluang × banyak percobaan = ${n}/${f} = ${n/f}`)}
+if(k==2){const [t,v]=pick([["kartu As","1/13"],["kartu merah","1/2"],["kartu hati","1/4"],["kartu gambar (J, Q, K)","3/13"],["kartu Raja berwarna merah","1/26"]]);return mk(`Satu kartu diambil dari 52 kartu bridge. Peluang terambil ${t} adalah …`,v,["1/13","1/2","1/4","3/13","1/26","2/13","1/52"].filter(x=>x!=v).slice(0,5),`Banyak ${t} dibagi 52 = ${v}`)}
+const b=pick([5,8,10,12]),a=R(1,b-1);if(2*a==b)return pel10(d);return mk(`Peluang hujan besok ${sf(a,b)}. Peluang tidak hujan besok adalah …`,sf(b-a,b),[sf(a,b),sf(b-a+1,b),sf(b,a),sf(b-a,b+1)],`Peluang komplemen = 1 − ${sf(a,b)} = ${sf(b-a,b)}`)};
+/* ===== SMA KELAS 11 (FASE F) ===== */
+const WD=["KAKAK","SASA","MAMA","ANANA","TATA","BABAK","KAYAK"],POS=["di dalam lingkaran","pada lingkaran","di luar lingkaran","tidak dapat ditentukan"];
+const trg11=d=>{const k=R(0,4);
+if(k==0){const [s,c,t]=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]);return mk(`Jika sin α = ${sf(s,t)} dan α lancip, maka cos α = …`,sf(c,t),[sf(s,c),sf(c,s),sf(t,c),sf(t-s,t)],`sin² α + cos² α = 1, sehingga cos α = ${sf(c,t)}`)}
+if(k==1){const [s,c,t]=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]);return mk(`Jika sin α = ${sf(s,t)} dan cos α = ${sf(c,t)}, maka sin 2α = …`,sf(2*s*c,t*t),[sf(s*c,t*t),sf(2*s,t),sf(c*c-s*s,t*t),sf(2*s*c+1,t*t)],`sin 2α = 2 sin α cos α = 2 × ${s}/${t} × ${c}/${t} = ${sf(2*s*c,t*t)}`)}
+if(k==2){const [b,c,a,A]=pick([[3,8,7,60],[5,8,7,60],[3,5,7,120]]);return nq(`Pada segitiga ABC, AB = ${b} cm, AC = ${c} cm, dan sudut A = ${A}°. Panjang BC (cm)?`,a,`BC² = ${b}² + ${c}² − 2×${b}×${c}×cos ${A}° = ${a*a}, jadi BC = ${a}`)}
+if(k==3){const u=R(2,9);return R(0,1)?nq(`Pada segitiga ABC, sudut A = 30°, sudut B = 90°, dan BC = ${u} cm. Panjang AC (cm)?`,2*u,`Aturan sinus: AC/sin 90° = BC/sin 30°, sehingga AC = ${2*u}`):nq(`Pada segitiga ABC, sudut A = 90°, sudut B = 30°, dan BC = ${2*u} cm. Panjang AC (cm)?`,u,`AC = BC × sin 30° = ${u}`)}
+const [e,x]=pick([["sin x = 1/2",30],["cos x = 1/2",60],["tan x = 1",45],["sin x = 1",90],["cos x = 0",90]]);return mk(`Untuk 0° ≤ x ≤ 90°, penyelesaian ${e} adalah x = …`,`${x}°`,sh([0,30,45,60,90].filter(v=>v!=x)).slice(0,3).map(v=>`${v}°`),`Gunakan nilai sudut istimewa: ${e} untuk x = ${x}°`)};
+const brs11=d=>{const k=R(0,3);
+if(k==0){const p=R(1,4),q=R(1,6),n=R(3,8);return nq(`Jumlah n suku pertama suatu deret adalah Sn = ${p}n² + ${q}n. Suku ke-${n} (Un) = …`,p*(2*n-1)+q,`Un = Sn − S(n−1) = ${p*(2*n-1)+q}`)}
+if(k==1){const M=R(1,5)*1000000,r=pick([10,20]),t=pick([2,3]);return nq(`Modal Rp${M} dibungakan majemuk ${r}% per tahun. Setelah ${t} tahun, jumlah uangnya (Rp)?`,Math.round(M*(1+r/100)**t),`M × (1 + ${r}%)${sup(t)} = ${Math.round(M*(1+r/100)**t)}`,10000)}
+if(k==2){const f=R(1,4);return nq(`Jumlah deret geometri tak hingga ${18*f} + ${6*f} + ${2*f} + … adalah …`,27*f,`r = 1/3, S∞ = ${18*f}/(1 − 1/3) = ${27*f}`)}
+const a=R(2,9),b=R(2,6),m=R(2,5);return nq(`Di antara ${a} dan ${a+(m+1)*b} disisipkan ${m} bilangan sehingga membentuk barisan aritmetika. Beda barisan itu adalah …`,b,`Beda = (${a+(m+1)*b} − ${a}) ÷ ${m+1} = ${b}`)};
+const inv11=d=>{const k=R(0,3),a=R(2,5),b=nz(1,8),x=R(-3,5),sb=b<0?"+":"−",sb2=b<0?"−":"+";
+if(k==0)return mk(`Jika f(x) = ${lin(a,b)}, maka f⁻¹(x) = …`,`(x ${sb} ${Math.abs(b)})/${a}`,[`(x ${sb2} ${Math.abs(b)})/${a}`,`${a}x ${sb} ${Math.abs(b)}`,`(${a}x ${sb} ${Math.abs(b)})/${a}`,`(x ${sb} ${Math.abs(b)})/${a+1}`],`Tukar x dan y lalu selesaikan: x = ${a}y ${b<0?"−":"+"} ${Math.abs(b)}, sehingga y = (x ${sb} ${Math.abs(b)})/${a}`);
+if(k==1)return nq(`f(x) = x² dan g(x) = ${lin(a,b)}. Nilai (f ∘ g)(${fm(x)}) = …`,(a*x+b)**2,`g(${fm(x)}) = ${fm(a*x+b)}, lalu f(${fm(a*x+b)}) = ${(a*x+b)**2}`);
+if(k==2)return nq(`f(x) = x² dan g(x) = ${lin(a,b)}. Nilai (g ∘ f)(${fm(x)}) = …`,a*x*x+b,`f(${fm(x)}) = ${x*x}, lalu g(${x*x}) = ${fm(a*x*x+b)}`);
+return nq(`f(x) = ${lin(a,b)}. Nilai (f ∘ f)(${fm(x)}) = …`,a*(a*x+b)+b,`f(${fm(x)}) = ${fm(a*x+b)}, lalu f(${fm(a*x+b)}) = ${fm(a*(a*x+b)+b)}`)};
+const mat11=d=>{const a=R(1,5),b=nz(1,4),c=nz(1,4),dd=R(1,5),e=R(1,4),f=nz(1,4),g=nz(1,4),h=R(1,4),k=R(0,4),A=`A = ((${a}, ${fm(b)}), (${fm(c)}, ${dd}))`,B=`B = ((${e}, ${fm(f)}), (${fm(g)}, ${h}))`;
+if(k==0)return nq(`${A} dan ${B}. Elemen baris 1 kolom 2 dari A + B = …`,b+f,`${fm(b)} + ${pn(f)} = ${fm(b+f)}`);
+if(k==1){const m=R(2,4);return nq(`${A}. Elemen baris 2 kolom 1 dari ${m}A = …`,m*c,`${m} × ${pn(c)} = ${fm(m*c)}`)}
+if(k==2)return nq(`${A} dan ${B}. Elemen baris 1 kolom 1 dari AB = …`,a*e+b*g,`${a}×${e} + ${pn(b)}×${pn(g)} = ${fm(a*e+b*g)}`);
+if(k==3){const D=a*dd-b*c;if(!D)return mat11(d);const m=R(2,3);return nq(`Jika det A = ${fm(D)} dengan A berordo 2 × 2, maka det(${m}A) = …`,m*m*D,`det(kA) = k² × det A = ${m*m} × ${pn(D)} = ${fm(m*m*D)}`)}
+return nq(`${A}. Elemen baris 1 kolom 2 dari transpos A^T = …`,c,`Transpos menukar baris dan kolom, jadi elemen itu sama dengan baris 2 kolom 1 dari A, yaitu ${fm(c)}`)};
+const lng11=d=>{const a=nz(1,5),b=nz(1,5),r=R(2,8),k=R(0,3),A=-2*a,B=-2*b,C=a*a+b*b-r*r,P=(u,v)=>`(${u}, ${v})`,eq=`x² + y² ${A<0?"−":"+"} ${Math.abs(A)}x ${B<0?"−":"+"} ${Math.abs(B)}y ${C<0?"−":"+"} ${Math.abs(C)} = 0`;
+if(k==0)return nq(`Jari-jari lingkaran ${eq} adalah …`,r,`Pusat (${fm(a)}, ${fm(b)}), r² = ${a*a} + ${b*b} − (${fm(C)}) = ${r*r}`);
+if(k==1)return mk(`Pusat lingkaran ${eq} adalah …`,P(a,b),[P(-a,-b),P(a,-b),P(-a,b)],`Pusat = (−A/2, −B/2) = (${fm(a)}, ${fm(b)})`);
+if(k==2){const f=(sa,sb,t)=>`(x ${sa} ${Math.abs(a)})² + (y ${sb} ${Math.abs(b)})² = ${t}`,sa=a<0?"+":"−",sb=b<0?"+":"−",fa_=sa=="+"?"−":"+",fb=sb=="+"?"−":"+";return mk(`Persamaan lingkaran berpusat di ${P(fm(a),fm(b))} dengan jari-jari ${r} adalah …`,f(sa,sb,r*r),[f(fa_,sb,r*r),f(sa,fb,r*r),f(sa,sb,r),f(fa_,fb,r*r)],`(x − a)² + (y − b)² = r²`)}
+const [p,q,rr]=pick([[3,4,5],[6,8,10],[5,12,13]]),t=R(0,2),pt=t==0?[p,q,rr]:t==1?[R(0,3),R(0,3),R(5,8)]:[R(5,8),R(5,8),R(3,6)],lab=pt[0]**2+pt[1]**2<pt[2]**2?0:pt[0]**2+pt[1]**2==pt[2]**2?1:2;return mk(`Titik (${pt[0]}, ${pt[1]}) terhadap lingkaran x² + y² = ${pt[2]**2} berada …`,POS[lab],POS.filter((_,i)=>i!=lab),`Bandingkan ${pt[0]}² + ${pt[1]}² = ${pt[0]**2+pt[1]**2} dengan ${pt[2]**2}`)};
+const pel11=d=>{const k=R(0,3);
+if(k==0){const n=pick([30,40,50]),a=pick([10,12,16,20]),i=R(1,a-1);if(2*i==a)return pel11(d);return mk(`Di suatu kelas ada ${n} siswa; ${a} siswa suka bola dan ${i} di antaranya juga suka basket. Jika satu siswa yang suka bola dipilih acak, peluang ia juga suka basket adalah …`,sf(i,a),[sf(i,n),sf(a,n),sf(a-i,a),sf(i+1,a)],`P(basket | bola) = ${i}/${a} = ${sf(i,a)}`)}
+if(k==1){const p=R(2,6),q=R(2,6);return mk(`P(A) = 1/${p} dan P(B) = 1/${q}, A dan B saling bebas. P(A ∩ B) = …`,sf(1,p*q),[sf(1,p+q),sf(p+q,p*q),sf(2,p*q),sf(1,p*q+1)],`P(A ∩ B) = P(A) × P(B) = 1/${p*q}`)}
+if(k==2){const w=pick(WD),c={};for(const ch of w)c[ch]=(c[ch]||0)+1;const v=Object.values(c).reduce((x,m)=>x/fa(m),fa(w.length));return nq(`Banyak susunan berbeda dari huruf-huruf pada kata ${w} adalah …`,v,`${w.length}! dibagi faktorial huruf yang sama = ${v}`)}
+const n=R(4,7);return nq(`${n} orang duduk melingkar. Banyak susunan duduk yang berbeda adalah …`,fa(n-1),`Permutasi siklis: (${n} − 1)! = ${fa(n-1)}`)};
+const stat11=d=>{const k=R(0,3);
+if(k==0){let a,b;do{a=R(1,5);b=R(1,5)}while(a==b||(a*a+b*b)%2);const m=R(10,30);return nq(`Data: ${sh([m-a,m+a,m-b,m+b]).join(", ")}. Ragam (variansi) data tersebut adalah …`,(a*a+b*b)/2,`Rata-rata ${m}; ragam = (${2*a*a} + ${2*b*b}) ÷ 4 = ${(a*a+b*b)/2}`)}
+if(k==1){const a=[R(2,6)];for(let i=1;i<7;i++)a.push(a[i-1]+R(1,4));return nq(`Data terurut (diacak): ${sh(a).join(", ")}. Jangkauan antarkuartil (Q₃ − Q₁) = …`,a[5]-a[1],`Q₁ = ${a[1]}, Q₃ = ${a[5]}, selisihnya ${a[5]-a[1]}`)}
+if(k==2){const m=R(10,30),p=R(2,4),q=R(1,9);return nq(`Rata-rata 10 data adalah ${m}. Jika tiap data dikalikan ${p} lalu ditambah ${q}, rata-rata barunya …`,m*p+q,`${m} × ${p} + ${q} = ${m*p+q}`)}
+const v=R(2,9),p=R(2,4);return nq(`Ragam suatu data adalah ${v}. Jika tiap data dikalikan ${p}, ragam barunya …`,v*p*p,`Ragam dikalikan kuadrat pengali: ${v} × ${p*p} = ${v*p*p}`)};
+/* ===== SMA KELAS 12 (FASE F) ===== */
+const fr=(n,m)=>{const g=gcd(n,m);return m/g==1?`${n/g}`:`${n/g}/${m/g}`},Q4=[[1,2,2,3],[2,3,6,7],[4,4,7,9],[2,6,9,11],[1,4,8,9]];
+const lim12=d=>{const k=R(0,4),a=R(1,6),b=R(1,6),c=R(1,5),e=R(1,4);
+if(k==0)return nq(`lim x→${a} (x² − ${a+b}x + ${a*b}) / (x − ${a}) = …`,a-b,`Faktorkan: (x − ${a})(x − ${b}) / (x − ${a}) = x − ${b}, di x = ${a}: ${fm(a-b)}`);
+if(k==1)return mk(`lim x→∞ (${a}x² + ${b}x) / (${c}x² + ${e}) = …`,fr(a,c),[fr(c,a),fr(a+b,c),"0","∞"],`Bagi dengan pangkat tertinggi (x²): hasilnya a/c = ${fr(a,c)}`);
+if(k==2)return mk(`lim x→∞ (${a}x + ${b}) / (${c}x² + 1) = …`,"0",[fr(a,c),"∞",fr(b,c)],`Pangkat penyebut lebih tinggi dari pembilang, sehingga limitnya 0`);
+if(k==3)return mk(`lim x→0 sin ${a}x / ${b}x = …`,fr(a,b),[fr(b,a),"0","1","∞",fr(a+b,b)],`lim sin ax / bx = a/b = ${fr(a,b)}`);
+return nq(`lim x→${a} (x² + ${b}x) = …`,a*a+b*a,`Substitusi x = ${a}: ${a*a} + ${b*a} = ${a*a+b*a}`)};
+const tur12=d=>{const k=R(0,4),a=R(1,5),b=nz(1,6),c=nz(1,5),n=R(2,4),x=R(-2,3);
+if(k==0)return nq(`f(x) = ${a}x³ ${b<0?"−":"+"} ${Math.abs(b)}x² ${c<0?"−":"+"} ${Math.abs(c)}x. Nilai f′(${fm(x)}) = …`,3*a*x*x+2*b*x+c,`f′(x) = ${3*a}x² ${b<0?"−":"+"} ${2*Math.abs(b)}x ${c<0?"−":"+"} ${Math.abs(c)}, lalu masukkan x = ${fm(x)}`);
+if(k==1)return nq(`f(x) = (${lin(a,b)})^${n}. Nilai f′(${fm(x)}) = …`,n*a*(a*x+b)**(n-1),`Aturan rantai: f′(x) = ${n} × ${a} × (${lin(a,b)})^${n-1}`);
+if(k==2)return nq(`Gradien garis singgung kurva y = ${a}x² ${b<0?"−":"+"} ${Math.abs(b)}x di titik berabsis ${fm(x)} adalah …`,2*a*x+b,`y′ = ${2*a}x ${b<0?"−":"+"} ${Math.abs(b)}, di x = ${fm(x)}: ${fm(2*a*x+b)}`);
+if(k==3)return R(0,1)?nq(`f(x) = sin x + ${a}x. Nilai f′(0) = …`,1+a,`f′(x) = cos x + ${a}, f′(0) = 1 + ${a} = ${1+a}`):nq(`f(x) = cos x + ${a}x. Nilai f′(0) = …`,a,`f′(x) = −sin x + ${a}, f′(0) = ${a}`);
+return nq(`f(x) = x(${lin(a,b)}). Nilai f′(${fm(x)}) = …`,2*a*x+b,`f(x) = ${a}x² ${b<0?"−":"+"} ${Math.abs(b)}x, f′(x) = ${2*a}x ${b<0?"−":"+"} ${Math.abs(b)} → ${fm(2*a*x+b)}`)};
+const apl12=d=>{const k=R(0,4),p=R(1,6),q=R(1,9);
+if(k==0)return nq(`f(x) = x² − ${2*p}x + ${q}. Nilai x yang membuat f minimum adalah …`,p,`f′(x) = 2x − ${2*p} = 0, maka x = ${p}`);
+if(k==1)return nq(`f(x) = x² − ${2*p}x + ${q}. Nilai minimum f adalah …`,q-p*p,`f(${p}) = ${p*p} − ${2*p*p} + ${q} = ${fm(q-p*p)}`);
+if(k==2){const K=4*R(2,12);return nq(`Kawat sepanjang ${K} cm dibentuk menjadi persegi panjang. Luas maksimum persegi panjang itu (cm²)?`,(K/4)**2,`Luas maksimum saat berbentuk persegi bersisi ${K/4}: ${(K/4)**2}`)}
+if(k==3){const a=R(1,4),b=R(1,6),t=R(1,6);return nq(`Posisi benda s(t) = ${a}t² + ${b}t (meter). Kecepatan pada t = ${t} detik (m/s)?`,2*a*t+b,`v = s′(t) = ${2*a}t + ${b}, di t = ${t}: ${2*a*t+b}`)}
+return mk(`f(x) = x³ − ${3*p*p}x. Nilai x stasioner yang positif adalah …`,p,[p+1,-p,p*p,3*p],`f′(x) = 3x² − ${3*p*p} = 0, maka x = ±${p}`)};
+const int12=d=>{const k=R(0,3),a=R(1,6),p=R(1,3),q=p+R(1,3),m=R(1,2);
+if(k==0){const e=2*R(1,3),b=R(1,6);return nq(`∫ (${e}x + ${b}) dx dari x = ${p} sampai x = ${q} = …`,(e/2)*(q*q-p*p)+b*(q-p),`${e/2}x² + ${b}x di batas ${p} sampai ${q}: ${(e/2)*(q*q-p*p)+b*(q-p)}`)}
+if(k==1)return nq(`Luas daerah di bawah kurva y = ${a}x² dari x = 0 sampai x = ${3*m} adalah … satuan luas`,9*a*m**3,`L = ${a}/3 × ${3*m}³ = ${9*a*m**3}`);
+if(k==2)return nq(`∫ ${3*a}x² dx dari x = 1 sampai x = ${q} = …`,a*(q**3-1),`Hasil ${a}x³ di batas 1 sampai ${q}: ${a*q**3} − ${a} = ${a*(q**3-1)}`);
+const [f,b,v]=pick([["sin x","0 sampai π",2],["cos x","0 sampai π/2",1]]);return nq(`∫ ${f} dx dari x = ${b} = …`,v,`Antiturunan ${f==="sin x"?"−cos x":"sin x"}, dihitung pada batasnya: ${v}`)};
+const inv12=d=>{const b=R(1,4)*pick([-1,1]),c=R(1,4)*pick([-1,1]),dd=1+b*c,k=R(0,3),inv=[[dd,-b],[-c,1]];return nq(`A = ((1, ${fm(b)}), (${fm(c)}, ${fm(dd)})). Karena det A = 1, elemen baris ${(k>>1)+1} kolom ${(k&1)+1} dari A⁻¹ = …`,inv[k>>1][k&1],`A⁻¹ = (1/det A) × ((d, −b), (−c, a)) = ((${fm(dd)}, ${fm(-b)}), (${fm(-c)}, 1))`)};
+const vek12=d=>{const k=R(0,2),[a,b,c,r]=pick(Q4),m=R(1,2),x=nz(1,5),y=nz(1,5),z=nz(1,5),u=nz(1,4),v=nz(1,4),w=nz(1,4);
+if(k==0)return nq(`Panjang vektor p = (${a*m}, ${b*m}, ${c*m}) adalah …`,r*m,`|p| = √(${(a*m)**2} + ${(b*m)**2} + ${(c*m)**2}) = ${r*m}`);
+if(k==1)return nq(`a = (${fm(x)}, ${fm(y)}, ${fm(z)}) dan b = (${fm(u)}, ${fm(v)}, ${fm(w)}). Hasil a · b = …`,x*u+y*v+z*w,`${pn(x)}×${pn(u)} + ${pn(y)}×${pn(v)} + ${pn(z)}×${pn(w)} = ${fm(x*u+y*v+z*w)}`);
+return nq(`A(${fm(x)}, ${fm(y)}, ${fm(z)}) dan B(${fm(u)}, ${fm(v)}, ${fm(w)}). Komponen z dari vektor AB = …`,w-z,`${fm(w)} − ${pn(z)} = ${fm(w-z)}`)};
+const bin12=d=>{const k=R(0,3),n=R(3,5),j=R(0,n);
+if(k==0)return mk(`Sebuah koin dilempar ${n} kali. Peluang muncul angka tepat ${j} kali adalah …`,sf(Cb(n,j),2**n),[sf(Cb(n,j)+1,2**n),sf(j,n),sf(1,2**n),sf(Cb(n,j),2**n+1)],`C(${n},${j}) / 2${sup(n)} = ${Cb(n,j)}/${2**n}`);
+if(k==1){const m=pick([8,12,16,20]),p=pick([[1,2],[1,4]]);return nq(`Peluang sukses suatu percobaan ${p[0]}/${p[1]}. Percobaan diulang ${m} kali. Harapan banyak sukses (n × p) = …`,m*p[0]/p[1],`${m} × ${p[0]}/${p[1]} = ${m*p[0]/p[1]}`)}
+if(k==2)return mk(`Sebuah koin dilempar ${n} kali. Peluang muncul paling sedikit satu angka adalah …`,sf(2**n-1,2**n),[sf(1,2**n),sf(2**n-2,2**n),sf(n,2**n),sf(1,n)],`1 − peluang tidak ada angka = 1 − 1/${2**n} = ${sf(2**n-1,2**n)}`);
+return nq(`Banyak cara muncul angka tepat ${j} kali dari ${n} lemparan koin adalah …`,Cb(n,j),`C(${n},${j}) = ${Cb(n,j)}`)};
 /* ===== MATERI PER KELOMPOK KELAS ===== */
 const cap=(g,m)=>d=>g(Math.min(d,m)),lift=(g,o)=>d=>g(Math.min(10,d+o)),mixg=(...g)=>d=>pick(g)(d),filt=(g,re)=>d=>{let q;do q=g(d);while(!re.test(q.q));return q};
 const sg0=n=>n<0?"−":"+",nz=(a,b)=>R(a,b)*pick([-1,1]);
@@ -603,9 +718,9 @@ SD2:grp("SD","SD · Kelas 4–6",[["Bilangan besar & operasi hitung",mixg(lift(s
 SMP7:grp("SMP","SMP · Kelas 7",[["Bilangan bulat",mixg(sm1,bb)],["Pecahan, desimal & persen",pec7],["Perbandingan & proporsi",mixg(sm3,prop)],["Bentuk aljabar",alj7],["Persamaan & pertidaksamaan linear",mixg(sm2,ptl)],["Garis, sudut & segiempat",mixg(b1,geo7)],["Data & statistika",mixg(a2,frek)],["Campuran semua materi",mixg(bb,pec7,prop,alj7,ptl,geo7,frek,sm2)]]),
 SMP8:grp("SMP","SMP · Kelas 8",[["Relasi & fungsi",rel8],["Persamaan garis & gradien",mixg(gar8,filt(sm8,/^(Gradien|f\()/))],["SPLDV",mixg(spl8,filt(sm8,/ dan x/))],["Teorema Pythagoras",pyt8],["Lingkaran",lin8],["Bangun ruang sisi datar",rsd],["Statistika & peluang",mixg(a2,frek,pel8,filt(sm5,/Peluang/))],["Campuran semua materi",mixg(rel8,gar8,spl8,pyt8,lin8,rsd,pel8)]]),
 SMP9:grp("SMP","SMP · Kelas 9",[["Bilangan berpangkat & bentuk akar",mixg(b2,eks9)],["Persamaan kuadrat",mixg(cap(sa2,5),kuad9)],["Fungsi kuadrat",fk9],["Transformasi geometri",mixg(b3,tr9)],["Kekongruenan & kesebangunan",ks9],["Bangun ruang sisi lengkung",mixg(lkg9,filt(sm7,/tabung|kerucut/))],["Statistika & peluang",mixg(a2,frek,pel8,filt(c2,/^(Rata|Median|Data: )/))],["Campuran HOTS",mixg(eks9,kuad9,fk9,tr9,ks9,lkg9,pel8)]]),
-SMA10:grp("SMA","SMA · Kelas 10",[["Eksponen & logaritma",sa1],["Sistem persamaan & fungsi linear",sm8],["Fungsi & persamaan kuadrat",sa2],["Trigonometri dasar",cap(sa3,5)],["Barisan & deret",sa4],["Vektor di bidang",vek],["Statistika & peluang",mixg(c2,sa5)]]),
-SMA11:grp("SMA","SMA · Kelas 11",[["Trigonometri lanjutan",lift(sa3,6)],["Barisan & deret lanjut",lift(sa4,5)],["Fungsi komposisi & invers",sa7],["Matriks",mat],["Persamaan lingkaran",c3],["Peluang & kombinatorik",lift(sa5,4)],["Campuran semua materi",mixg(c2,sa7,c3,vek,lift(sa3,6))]]),
-SMA12:grp("SMA","SMA · Kelas 12",[["Limit fungsi",filt(sa6,/^lim/)],["Turunan",filt(sa6,/^f\(x\)/)],["Integral",c4],["Vektor & matriks",mixg(vek,mat)],["Statistika & peluang",mixg(c2,lift(sa5,5))],["Eksponen, logaritma & barisan",mixg(sa1,sa4,sa6,c4)]])};
+SMA10:grp("SMA","SMA · Kelas 10",[["Eksponen & logaritma",mixg(sa1,log10)],["Sistem persamaan & pertidaksamaan",mixg(filt(sm8,/ dan x/),spl3,ptd10)],["Persamaan & fungsi kuadrat",mixg(sa2,kuad10,fk9)],["Trigonometri",mixg(cap(sa3,5),trg10)],["Barisan & deret",mixg(sa4,brs10)],["Vektor di bidang",mixg(vek,vek10)],["Statistika & peluang",mixg(c2,sa5,pel10)],["Campuran semua materi",mixg(log10,spl3,ptd10,kuad10,trg10,brs10,vek10,pel10,sa1,sa4)]]),
+SMA11:grp("SMA","SMA · Kelas 11",[["Trigonometri lanjutan",mixg(lift(sa3,6),trg11)],["Barisan & deret lanjut",mixg(lift(sa4,5),brs11)],["Fungsi komposisi & invers",mixg(sa7,inv11)],["Matriks",mixg(mat,mat11)],["Persamaan lingkaran",mixg(c3,lng11)],["Peluang & kombinatorik",mixg(lift(sa5,4),pel11)],["Statistika",mixg(c2,stat11)],["Campuran semua materi",mixg(trg11,brs11,inv11,mat11,lng11,pel11,stat11)]]),
+SMA12:grp("SMA","SMA · Kelas 12",[["Limit fungsi",mixg(filt(sa6,/^lim/),lim12)],["Turunan",mixg(filt(sa6,/^f\(x\)/),tur12)],["Aplikasi turunan",apl12],["Integral",mixg(c4,int12)],["Vektor & matriks",mixg(vek,mat,vek12,inv12)],["Peluang & statistika",mixg(c2,lift(sa5,5),bin12,stat11)],["Eksponen, logaritma & barisan",mixg(sa1,sa4,log10,brs10)],["Campuran semua materi",mixg(lim12,tur12,apl12,int12,inv12,vek12,bin12)]])};
 /* ===== STATE ===== */
 const KEY="mathquest_nusantara_v1";
 let st={name:"",j:"SD",av:"🐒",coins:0,earned:0,xp:0,p:{SD:{},SMP:{},SMA:{}},b:[],streak:0,last:"",day:{}},mute=false,selJ="SD",selK="SD1",selAv="🐒";
@@ -651,7 +766,7 @@ $("#lgrid").onclick=e=>{const b=e.target.closest(".lv");if(b&&!b.disabled)start(
 $("#lback").onclick=showMap;
 /* ===== QUIZ ===== */
 const NQ=[8,8,9,9,10,10,11,12,12,15],SUPM="⁰¹²³⁴⁵⁶⁷⁸⁹⁻",SUBM="₀₁₂₃₄₅₆₇₈₉";
-function mj(s){return esc(s).replace(/½/g,"1/2").replace(/⅓/g,"1/3").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,m=>"<sup>"+[...m].map(c=>c=="⁻"?"−":SUPM.indexOf(c)).join("")+"</sup>").replace(/[₀-₉]+/g,m=>"<sub>"+[...m].map(c=>SUBM.indexOf(c)).join("")+"</sub>").replace(/\^(-?\d+)/g,"<sup>$1</sup>").replace(/ᵖ/g,"<sup><i>p</i></sup>").replace(/(\d+)\/(\d+)/g,'<span class="fr"><span>$1</span><span>$2</span></span>').replace(/√(\d+)/g,'<span class="rt">√<span class="rv">$1</span></span>')}
+function mj(s){return esc(s).replace(/½/g,"1/2").replace(/⅓/g,"1/3").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,m=>"<sup>"+[...m].map(c=>c=="⁻"?"−":SUPM.indexOf(c)).join("")+"</sup>").replace(/[₀-₉]+/g,m=>"<sub>"+[...m].map(c=>SUBM.indexOf(c)).join("")+"</sub>").replace(/\^(-?\w+)/g,"<sup>$1</sup>").replace(/ᵖ/g,"<sup><i>p</i></sup>").replace(/(\d+)\/(\d+)/g,'<span class="fr"><span>$1</span><span>$2</span></span>').replace(/√(\d+)/g,'<span class="rt">√<span class="rv">$1</span></span>')}
 let Q,qi,lives,wrong,okc,tm,tl,hinted,done,armed=false,ML=3,TT=30;
 function start(i,l){cur={i,l};st.p[st.k]=st.p[st.k]||{};const g0=G[st.k].isl[i][3],pool=G[st.k].isl.slice(0,i+1).map(x=>x[3]),g=l>=8?(d=>R(0,2)?g0(d):pick(pool)(d)):g0,n=NQ[l-1];Q=[];const seen=new Set();let k=0;while(Q.length<n&&k++<300){const q=g(l);if(!seen.has(q.q)){seen.add(q.q);Q.push(q)}}const wk=st.wk[st.k+i]||0;if(wk>=3){const q=g(Math.max(1,l-3));q.e="📘 Latihan tambahan: "+q.e;Q.unshift(q);st.wk[st.k+i]=0}qi=0;lives=ML=3+(Q.length>=10?1:0)+(Q.length>=12?1:0);wrong=0;okc=0;armed=false;$("#mon").textContent=l==10?"🐉":J[st.j].mon;go("quiz");ask()}
 function lifeUI(){$("#lv").textContent="❤️".repeat(lives)+"🖤".repeat(Math.max(0,ML-lives));$("#qc").textContent="🪙 "+st.coins;$("#hp").style.width=(Q.length-okc)/Q.length*100+"%"}
