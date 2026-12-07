@@ -227,6 +227,25 @@ body.light .ex,body.light .bd div,body.light .stg div{background:rgba(20,33,61,.
 body.light .tm,body.light .prog,body.light .dots i{background:rgba(20,33,61,.12)}
 body.light #nav{background:rgba(255,255,255,.92);box-shadow:0 10px 30px #1b2a5030}
 body.light .mod .card,body.light #iosh{--tx:#eef2ff;--mut:#9aa6d6;--bd:rgba(255,255,255,.16)}
+/* ===== LAPTOP: tata letak lebar multi-kolom ===== */
+@media(min-width:900px){
+ #set,#shop,#prof,#lvls{max-width:none;margin-inline:0}
+ #quiz{max-width:900px}#res{max-width:760px}
+ #setc{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
+ #setc .card{margin:0}
+ #set .kp-foot{margin-top:10px}
+ #prof.on{display:grid;grid-template-columns:340px 1fr;grid-template-rows:auto auto auto auto auto auto 1fr;column-gap:24px;align-content:start}
+ #prof>#pback,#prof>h2{grid-column:1/-1;justify-self:start}
+ #prof>#pinfo{grid-column:1;grid-row:3/span 5;align-self:start;margin:0}
+ #prof>h3,#prof>#pbd,#prof>#pcert{grid-column:2}
+ #pcert{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;align-items:start}
+ #pcert .card{margin:0}#pcert>p{grid-column:1/-1;margin:0}
+ #shopc{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
+ #shopc>h2,#shopc>p,#shopc>h3,#shopc>.g2{grid-column:1/-1;margin:0}
+ #shopc>.card{margin:0}
+ #shopc .g2{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+ #lgrid{grid-template-columns:repeat(10,1fr);gap:12px;max-width:900px}
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f24'/%3E%3Crect x='5' y='5' width='54' height='54' rx='11' fill='none' stroke='%23ffb020' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%232ee6a6' stroke-width='2'/%3E%3Cpath d='M21 21l22 22M43 21L21 43' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0a0f24"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MathQuest"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Sora:wght@600;800&family=Noto+Sans+Math&display=swap">
 </head>
@@ -235,7 +254,7 @@ body.light .mod .card,body.light #iosh{--tx:#eef2ff;--mut:#9aa6d6;--bd:rgba(255,
 <div class="sp-in"><div class="sp-logo"><i class="r1"></i><i class="r2"></i><span>MQ</span></div><div class="sp-t">MathQuest<br>Nusantara</div><p class="sp-s">Petualangan matematika keliling Nusantara</p><div class="sp-bar"><i></i></div></div>
 </div>
 <div class="wrap">
-<div id="hud" hidden><button class="hav" id="hav" aria-label="Buka profil"></button><div class="hmid"><b id="hnm"></b><div class="xp"><span id="hlv"></span><div class="prog"><i id="hxp"></i></div></div></div><div class="hst"><span class="pill" id="hco"></span><span class="pill" id="hsr"></span><span class="pill" id="hfl"></span><button class="ic" id="hmute" aria-label="Suara"></button></div></div>
+<div id="hud" hidden><button class="hav" id="hav" aria-label="Buka profil"></button><div class="hmid"><b id="hnm"></b><div class="xp"><span id="hlv"></span><div class="prog"><i id="hxp"></i></div></div></div><div class="hst"><span class="pill" id="hco"></span><span class="pill" id="hsr"></span><span class="pill" id="hfl"></span></div></div>
 
 <section id="home" class="scr on">
   <div class="hero">
@@ -251,7 +270,7 @@ body.light .mod .card,body.light #iosh{--tx:#eef2ff;--mut:#9aa6d6;--bd:rgba(255,
 </section>
 
 <section id="map" class="scr">
-  <div class="top"><div><small class="sub">Peta petualangan</small><h2 id="mjd" style="margin:0"></h2></div><button class="btn alt" id="bback">↩ Ganti kelas</button></div>
+  <div class="top"><div><small class="sub">Peta petualangan</small><h2 id="mjd" style="margin:0"></h2></div></div>
   <div class="card" id="mis"></div>
   <div class="trail" id="isls"></div>
 </section>
@@ -823,8 +842,8 @@ const today=()=>new Date().toISOString().slice(0,10);
 function tick(){const t=today();if(st.last!=t){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);st.streak=st.last==y?st.streak+1:1;st.last=t;st.day={d:t,plays:0,got:0}}if(!st.day||st.day.d!=t)st.day={d:t,plays:0,got:0};save()}
 let AC;function bp(f,t){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.07;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(t||.12))}catch(e){}}
 const NAVS=["map","lvls","shop","prof","set"];
-function go(id){const nv=NAVS.includes(id);document.querySelectorAll(".scr").forEach(x=>x.classList.toggle("on",x.id==id));document.body.dataset.t=id=="home"?"":st.j;document.body.classList.toggle("hasnav",nv);$("#nav").style.display=nv?"flex":"none";$("#hud").hidden=!nv;if(nv)hud();document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.g==(id=="lvls"?"map":id)));scrollTo(0,0)}
-function hud(){const lv=1+Math.floor(st.xp/200);$("#hav").textContent=st.av;$("#hnm").textContent=st.name;$("#hlv").textContent="Lv "+lv;$("#hxp").style.width=(st.xp%200)/2+"%";$("#hco").textContent="🪙 "+st.coins;$("#hsr").textContent="⭐ "+totalStars();$("#hfl").textContent="🔥 "+st.streak+" hari";$("#hmute").textContent=mute?"🔇":"🔊"}
+function go(id){const was=$("#"+id).classList.contains("on"),nv=NAVS.includes(id);document.querySelectorAll(".scr").forEach(x=>x.classList.toggle("on",x.id==id));document.body.dataset.t=id=="home"?"":st.j;document.body.classList.toggle("hasnav",nv);$("#nav").style.display=nv?"flex":"none";$("#hud").hidden=!nv;if(nv)hud();document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.g==(id=="lvls"?"map":id)));if(!was)scrollTo(0,0)}
+function hud(){const lv=1+Math.floor(st.xp/200);$("#hav").textContent=st.av;$("#hnm").textContent=st.name;$("#hlv").textContent="Lv "+lv;$("#hxp").style.width=(st.xp%200)/2+"%";$("#hco").textContent="🪙 "+st.coins;$("#hsr").textContent="⭐ "+totalStars();$("#hfl").textContent="🔥 "+st.streak+" hari"}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const stars=(j,i,l)=>(st.p[j]||{})[i+"-"+l]||0;
 const islOpen=i=>i==0||stars(st.k,i-1,10)>0,lvOpen=(i,l)=>islOpen(i)&&(l==1||stars(st.k,i,l-1)>0);
@@ -850,9 +869,7 @@ function showMap(){tick();const I=G[st.k].isl;$("#mjd").textContent=G[st.k].nm;
 const pl=Math.min(3,st.day.plays);$("#mis").innerHTML=`<b>Misi harian:</b> selesaikan 3 level (${pl}/3) ${st.day.got?"✅ bonus 20 koin diterima":"→ bonus 20 koin"}<div class="prog"><i style="width:${pl/3*100}%"></i></div>`;
 const CUR=I.findIndex((_,i)=>[...Array(10).keys()].filter(l=>stars(st.k,i,l+1)>0).length<10);$("#isls").innerHTML=I.map((x,i)=>{const o=islOpen(i),d=[...Array(10).keys()].filter(l=>stars(st.k,i,l+1)>0).length;return `<button class="isl ${i%2?"r":""} ${o?"":"lock"} ${d>=10?"done":i==CUR?"cur":""}" data-i="${i}" ${o?"":"aria-disabled=true"}><span class="em">${o?x[1]:"🔒"}</span><span style="flex:1"><b>Pulau ${x[0]}</b><small>${x[2]}</small><div class="prog"><i style="width:${d*10}%"></i></div><small>${d}/10 level${d>=10?" ✅":i==CUR?" · ▶ lanjutkan":""}</small></span></button>`}).join("");if(!totalStars())$("#mis").innerHTML+='<p style="margin:8px 0 0">👆 Ketuk <b>Pulau Sumatra</b> untuk memulai petualangan pertamamu.</p>';go("map")}
 $("#isls").onclick=e=>{const b=e.target.closest(".isl");if(!b)return;const i=+b.dataset.i;if(!islOpen(i)){bp(180,.25);b.classList.add("pop");return}showLvls(i)};
-$("#bback").onclick=()=>{selJ=st.j;selK=st.k;selAv=st.av;hname=st.name;hs=1;homeUI();go("home")};
 $("#hav").onclick=showProf;
-$("#hmute").onclick=()=>{mute=!mute;st.mute=mute;save();hud()};
 /* ===== LEVELS ===== */
 let cur={};
 function showLvls(i){cur.i=i;const x=G[st.k].isl[i];$("#ltt").textContent=`${x[1]} Pulau ${x[0]}`;$("#lsub").textContent=x[2];$("#lgrid").innerHTML=[...Array(10).keys()].map(k=>{const l=k+1,o=lvOpen(i,l),s=stars(st.k,i,l);return `<button class="lv ${l==10?"boss":""}" data-l="${l}" ${o?"":"disabled"}>${o?(l==10?"⚔️":l):"🔒"}<small>${s?"⭐".repeat(s):NQ[k]+" soal"}</small></button>`}).join("");go("lvls")}
@@ -887,7 +904,7 @@ $("#r1").onclick=()=>nxt?start(i,l+1):start(i,l);$("#r2").onclick=()=>nxt?start(
 /* ===== PROFIL & SERTIFIKAT ===== */
 function sstat(j){const n=G[j].isl.length,p=st.p[j]||{},e=Object.values(p).filter(v=>v>0),isl=[...Array(n).keys()].filter(i=>p[i+"-10"]>0).length,avg=e.length?e.reduce((a,b)=>a+b,0)/e.length:0;return{n,isl,avg,pct:Math.round(avg/3*100)}}
 const TIER=[["Penjelajah","🥉","Selesaikan 1 pulau",s=>s.isl>=1],["Petualang Hebat","🥈","3 pulau, rata-rata ≥ 2 bintang",s=>s.isl>=3&&s.avg>=2],["Master Matematika","🥇","Semua pulau di kelas ini, skor ≥ 80%",s=>s.isl>=s.n&&s.pct>=80]];
-function showProf(){const lv=1+Math.floor(st.xp/200);$("#pinfo").innerHTML=`<div class="pav-w"><div class="pav">${st.av}</div><span class="plv">Lv ${lv}</span></div><h2 style="text-align:center;margin:.3em 0 0">${esc(st.name)}</h2><p style="text-align:center;color:var(--mut);margin:.2em 0 12px">${G[st.k].nm}</p><div class="stg"><div><b>🪙 ${st.coins}</b>Koin</div><div><b>⭐ ${totalStars()}</b>Bintang</div><div><b>✨ ${st.xp}</b>XP</div><div><b>🔥 ${st.streak}</b>Hari</div></div><div style="text-align:center"><button class="btn alt" id="pedit">✏️ Ubah profil</button></div>`;$("#pedit").onclick=showSet;
+function showProf(){const AV=[...new Set(J[st.j].av.concat(st.own,[st.av]))],lv=1+Math.floor(st.xp/200);$("#pinfo").innerHTML=`<div class="pav-w"><div class="pav">${st.av}</div><span class="plv">Lv ${lv}</span></div><h2 style="text-align:center;margin:.3em 0 0">${esc(st.name)}</h2><p style="text-align:center;color:var(--mut);margin:.2em 0 12px">${G[st.k].nm}</p><div class="stg"><div><b>🪙 ${st.coins}</b>Koin</div><div><b>⭐ ${totalStars()}</b>Bintang</div><div><b>✨ ${st.xp}</b>XP</div><div><b>🔥 ${st.streak}</b>Hari</div></div><label class="sub" for="sname">Nama petualang (tertulis di sertifikat)</label><input id="sname" maxlength="20" value="${esc(st.name)}" autocomplete="off" enterkeyhint="done"><p class="sub">Pilih karakter</p><div class="row">${AV.map(a=>`<button class="av ${a==st.av?"sel":""}" data-a="${a}" aria-label="Karakter ${a}">${a}</button>`).join("")}</div><p class="sub">Karakter spesial bisa dibeli di Toko.</p>`;
 $("#pbd").innerHTML=Object.keys(BAD).map(k=>`<div class="${st.b.includes(k)?"":"off"}"><span>${BAD[k][0]}</span>${BAD[k][1]}</div>`).join("");
 const s=sstat(st.k);$("#pcert").innerHTML=TIER.map((t,n)=>{const ok=t[3](s);return `<div class="card row" style="justify-content:space-between"><div><b>${t[1]} ${t[0]}</b><br><small style="color:var(--mut)">${t[2]}</small></div>${ok?`<button class="btn" data-t="${n}">Lihat</button>`:"<span>🔒</span>"}</div>`}).join("")+`<p style="color:var(--mut);font-size:14px">Sertifikat juara mingguan menyusul bersama papan peringkat.</p>`;go("prof")}
 $("#pcert").onclick=e=>{const b=e.target.closest("[data-t]");if(b)cert(+b.dataset.t)};
@@ -912,15 +929,13 @@ const u=c.toDataURL("image/png");$("#mimg").src=u;$("#mdl").href=u;$("#mdl").dow
 $("#mcl").onclick=()=>$("#mod").classList.remove("on");
 /* ===== MULAI ===== */
 /* ===== PENGATURAN ===== */
-function renderSet(){const av=[...new Set(J[st.j].av.concat(st.own,[st.av]))],th=st.theme||"dark";
-$("#setc").innerHTML=`<div class="card"><h3>👤 Profil</h3><div class="pav">${st.av}</div><label class="sub" for="sname">Nama petualang (tertulis di sertifikat)</label><input id="sname" maxlength="20" value="${esc(st.name)}" autocomplete="off" enterkeyhint="done"><p class="sub">Pilih karakter</p><div class="row">${av.map(a=>`<button class="av ${a==st.av?"sel":""}" data-a="${a}" aria-label="Karakter ${a}">${a}</button>`).join("")}</div><p class="sub">Karakter spesial bisa dibeli di Toko.</p></div>
-<div class="card"><h3>🎨 Tampilan</h3><div class="seg">${[["auto","🌓","Otomatis"],["light","☀️","Terang"],["dark","🌙","Gelap"]].map(([k,i,t])=>`<button class="${th==k?"on":""}" data-th="${k}"><b>${i}</b>${t}</button>`).join("")}</div></div>
+function renderSet(){const th=st.theme||"dark";
+$("#setc").innerHTML=`<div class="card"><h3>🎨 Tampilan</h3><div class="seg">${[["auto","🌓","Otomatis"],["light","☀️","Terang"],["dark","🌙","Gelap"]].map(([k,i,t])=>`<button class="${th==k?"on":""}" data-th="${k}"><b>${i}</b>${t}</button>`).join("")}</div></div>
 <div class="card"><h3>🔊 Suara</h3><button class="btn alt" data-act="mute">${mute?"🔇 Suara mati":"🔊 Suara aktif"}</button></div>
 <div class="card"><h3>📚 Belajar</h3><p class="sub">${G[st.k].nm}</p><button class="btn alt" data-act="cls">↩ Ganti jenjang / kelas</button><button class="btn alt inst" hidden>📲 Pasang aplikasi</button></div>
 <div class="card"><h3>🗑️ Data</h3><p class="sub">Progres tersimpan di perangkat ini.</p><div id="rst"><button class="btn alt" data-act="rst">Hapus semua progres</button></div></div>`;instUI()}
 function showSet(){renderSet();go("set")}
 $("#setc").onclick=e=>{const b=e.target.closest("button");if(!b)return;
-if(b.dataset.a){st.av=b.dataset.a;save();bp(660);renderSet();hud();return}
 if(b.dataset.th){st.theme=b.dataset.th;save();theme();renderSet();return}
 const a=b.dataset.act;
 if(a=="mute"){mute=!mute;st.mute=mute;save();renderSet();hud()}
@@ -928,8 +943,9 @@ else if(a=="cls"){selJ=st.j;selK=st.k;selAv=st.av;hname=st.name;hs=1;homeUI();go
 else if(a=="rst")$("#rst").innerHTML='<p><b>Yakin? Koin, bintang, dan lencana akan hilang.</b></p><button class="btn" data-act="rst2">Ya, hapus</button><button class="btn alt" data-act="rst0">Batal</button>';
 else if(a=="rst0")renderSet();
 else if(a=="rst2"){try{localStorage.removeItem(KEY)}catch(x){}location.reload()}};
-$("#setc").onchange=e=>{if(e.target.id=="sname"){const n=e.target.value.trim();if(n){st.name=n;save();hud()}else e.target.value=st.name}};
-$("#setc").onkeydown=e=>{if(e.key=="Enter"&&e.target.id=="sname")e.target.blur()};
+$("#pinfo").onclick=e=>{const b=e.target.closest("button[data-a]");if(!b)return;st.av=b.dataset.a;save();bp(660);showProf()};
+$("#pinfo").onchange=e=>{if(e.target.id=="sname"){const n=e.target.value.trim();if(n){st.name=n;save();hud();$("#pinfo h2").textContent=n}else e.target.value=st.name}};
+$("#pinfo").onkeydown=e=>{if(e.key=="Enter"&&e.target.id=="sname")e.target.blur()};
 /* ===== TOKO & ITEM ===== */
 const SHOP=[["🦄",60],["🐲",90],["🦁",90],["🥷",120],["🛸",150],["👑",200]];
 function showShop(){const o=st.own;$("#shopc").innerHTML=`<h2>Toko</h2><p><span class="pill">🪙 ${st.coins}</span></p><div class="card row" style="justify-content:space-between"><div><b>🛡️ Perisai</b><br><small style="color:var(--mut)">Kebal dari 1 kesalahan · punya ${st.inv.shield}</small></div><button class="btn" data-k="shield">30 🪙</button></div><div class="card row" style="justify-content:space-between"><div><b>🔁 Ganti soal</b><br><small style="color:var(--mut)">Tukar soal yang sulit · punya ${st.inv.swap}</small></div><button class="btn" data-k="swap">15 🪙</button></div><h3>Karakter spesial</h3><div class="g2">`+SHOP.map(([a,p])=>`<div class="card" style="text-align:center"><div class="big" style="font-size:42px">${a}</div>${o.includes(a)?`<button class="btn ${st.av==a?"alt":""}" data-k="use:${a}">${st.av==a?"Dipakai":"Pakai"}</button>`:`<button class="btn" data-k="buy:${a}">${p} 🪙</button>`}</div>`).join("")+"</div>";go("shop")}
