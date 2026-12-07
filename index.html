@@ -118,7 +118,7 @@ sup,sub{font-size:.62em;line-height:0;font-weight:700}
 button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #lvls,#quiz,#res,#prof,#shop{max-width:680px;margin-inline:auto}
 .hero{display:grid;gap:22px;align-items:center;min-height:0}
-.lg{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font:800 22px Sora,sans-serif;color:#101322;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 8px 24px color-mix(in srgb,var(--ac) 45%,transparent);margin-bottom:12px}
+.lg{width:60px;height:60px;border-radius:18px;margin-bottom:12px;box-shadow:0 8px 24px #3b82f655}
 .lead{font-size:17px;color:var(--mut);max-width:34em}
 .feat{list-style:none;padding:0;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px}
 .feat li{background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700}
@@ -154,12 +154,12 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 html{min-height:100%}body{display:flex;flex-direction:column;min-height:100dvh;padding-bottom:0}
 #iosh{position:fixed;left:12px;right:12px;bottom:96px;max-width:420px;margin:auto;z-index:30;background:#151b45;color:#eef2ff}
 #splash{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:radial-gradient(700px 500px at 80% 0,#ff7a5944,transparent),radial-gradient(600px 500px at 0 100%,#3b2bff40,transparent),linear-gradient(180deg,#0a0f24,#161c4a);color:#eef2ff;overflow:hidden;transition:opacity .5s,transform .5s}
-#splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
+#splash.out{opacity:0;pointer-events:none}
 .sp-in{text-align:center;padding:20px;position:relative;z-index:1}
-.sp-logo{position:relative;width:104px;height:104px;margin:0 auto 22px;display:grid;place-items:center}
-.sp-logo span{position:relative;width:96px;height:96px;border-radius:30px;display:grid;place-items:center;font:800 38px Sora,sans-serif;color:#101322;background:linear-gradient(135deg,#ffb020,#ff6a3d);box-shadow:0 0 50px #ff7a5977;animation:pop2 1s cubic-bezier(.2,1.4,.4,1) both,pulse 1.8s ease-in-out 1s infinite}
-.sp-logo i{position:absolute;inset:-14px;border-radius:38px;border:2px solid #ffb02088;animation:spin 3s linear infinite}
-.sp-logo i.r2{inset:-28px;border-radius:46px;border-color:#2ee6a655;animation-duration:5s;animation-direction:reverse}
+.sp-logo{position:relative;width:104px;height:104px;margin:0 auto 46px;display:grid;place-items:center}
+.sp-logo .mq{position:relative;width:96px;height:96px;border-radius:26px;box-shadow:0 0 50px #3b82f677;animation:pop2 1s cubic-bezier(.2,1.4,.4,1) both,pulse 1.8s ease-in-out 1s infinite}
+.sp-logo i{position:absolute;inset:-9px;border-radius:34px;border:2px solid #3b82f688;animation:spin 3s linear infinite}
+.sp-logo i.r2{inset:-20px;border-radius:42px;border-color:#2ee6a655;animation-duration:5s;animation-direction:reverse}
 .sp-t{font:800 36px/1.1 Sora,sans-serif;background:linear-gradient(90deg,#ffb020,#ff7a59,#2ee6a6);-webkit-background-clip:text;background-clip:text;color:transparent;animation:up .8s .35s both}
 .sp-s{color:#9aa6d6;margin:10px 0 24px;animation:up .8s .6s both}
 .sp-bar{width:min(240px,60vw);height:6px;margin:0 auto;border-radius:9px;background:#ffffff22;overflow:hidden;animation:up .6s .8s both}
@@ -246,20 +246,30 @@ body.light .mod .card,body.light #iosh{--tx:#eef2ff;--mut:#9aa6d6;--bd:rgba(255,
  #shopc .g2{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
  #lgrid{grid-template-columns:repeat(10,1fr);gap:12px;max-width:900px}
 }
+/* ===== V5 ===== */
+.lg .mq{width:100%;height:100%;display:block;border-radius:18px}
+.wrap>.scr{width:100%}
+body.booting .wrap{visibility:hidden}
+body.ready .wrap{animation:wrapin .45s both}
+@keyframes wrapin{from{opacity:0;transform:translateY(10px)}}
+#quiz .top{flex-wrap:wrap;gap:6px 10px}
+.qi.cr{text-align:left;font-size:18px;line-height:1.55;font-weight:600}
+@media(max-width:560px){#hud{padding:8px 10px;gap:8px 10px;margin-bottom:8px}.hav{width:46px;height:46px;font-size:27px}.hmid b{font-size:16px}.hst .pill{font-size:13px;padding:5px 9px}}
 </style>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f24'/%3E%3Crect x='5' y='5' width='54' height='54' rx='11' fill='none' stroke='%23ffb020' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%232ee6a6' stroke-width='2'/%3E%3Cpath d='M21 21l22 22M43 21L21 43' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0a0f24"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MathQuest"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Sora:wght@600;800&family=Noto+Sans+Math&display=swap">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22va%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2322d3a6%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%233b82f6%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237c3aed%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22vb%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffe27a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffa62b%22/%3E%3C/linearGradient%3E%3CclipPath%20id%3D%22vc%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22118%22/%3E%3C/clipPath%3E%3C/defs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22118%22%20fill%3D%22url%28%23va%29%22/%3E%3Cg%20clip-path%3D%22url%28%23vc%29%22%3E%3Ccircle%20cx%3D%22430%22%20cy%3D%2260%22%20r%3D%22200%22%20fill%3D%22%23fff%22%20opacity%3D%22.13%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22470%22%20r%3D%22150%22%20fill%3D%22%23000%22%20opacity%3D%22.10%22/%3E%3C/g%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2242%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M124%20200h264%22/%3E%3Cpath%20d%3D%22M200%20200v172%22/%3E%3Cpath%20d%3D%22M312%20200v116c0%2040%2018%2056%2048%2056%22/%3E%3C/g%3E%3Cpath%20d%3D%22M388%2084l14%2034%2034%2014-34%2014-14%2034-14-34-34-14%2034-14z%22%20fill%3D%22url%28%23vb%29%22/%3E%3C/svg%3E"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0a0f24"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MathQuest"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Sora:wght@600;800&family=Noto+Sans+Math&display=swap">
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="sp-ops"><span style="--x:8%;--d:0s">+</span><span style="--x:22%;--d:1.2s">×</span><span style="--x:38%;--d:.5s">π</span><span style="--x:55%;--d:1.8s">√</span><span style="--x:70%;--d:.9s">%</span><span style="--x:84%;--d:.2s">÷</span><span style="--x:46%;--d:2.4s">∑</span></div>
-<div class="sp-in"><div class="sp-logo"><i class="r1"></i><i class="r2"></i><span>MQ</span></div><div class="sp-t">MathQuest<br>Nusantara</div><p class="sp-s">Petualangan matematika keliling Nusantara</p><div class="sp-bar"><i></i></div></div>
+<div class="sp-in"><div class="sp-logo"><i class="r1"></i><i class="r2"></i><svg class="mq" viewBox="0 0 512 512" aria-hidden="true"><use href="#mqlogo"/></svg></div><div class="sp-t">MathQuest<br>Nusantara</div><p class="sp-s">Petualangan matematika keliling Nusantara</p><div class="sp-bar"><i></i></div></div>
 </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mqlogo" viewBox="0 0 512 512"><defs><linearGradient id="sa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3a6"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#7c3aed"/></linearGradient><linearGradient id="sb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ffa62b"/></linearGradient><clipPath id="sc"><rect width="512" height="512" rx="118"/></clipPath></defs><rect width="512" height="512" rx="118" fill="url(#sa)"/><g clip-path="url(#sc)"><circle cx="430" cy="60" r="200" fill="#fff" opacity=".13"/><circle cx="60" cy="470" r="150" fill="#000" opacity=".10"/></g><g fill="none" stroke="#fff" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"><path d="M124 200h264"/><path d="M200 200v172"/><path d="M312 200v116c0 40 18 56 48 56"/></g><path d="M388 84l14 34 34 14-34 14-14 34-14-34-34-14 34-14z" fill="url(#sb)"/></symbol></svg>
 <div class="wrap">
 <div id="hud" hidden><button class="hav" id="hav" aria-label="Buka profil"></button><div class="hmid"><b id="hnm"></b><div class="xp"><span id="hlv"></span><div class="prog"><i id="hxp"></i></div></div></div><div class="hst"><span class="pill" id="hco"></span><span class="pill" id="hsr"></span><span class="pill" id="hfl"></span></div></div>
 
 <section id="home" class="scr on">
   <div class="hero">
     <div class="hl">
-      <div class="lg">MQ</div>
+      <div class="lg"><svg class="mq" viewBox="0 0 512 512" aria-hidden="true"><use href="#mqlogo"/></svg></div>
       <h1>MathQuest Nusantara</h1>
       <p class="lead">Jelajahi pulau demi pulau, kalahkan monster angka, kumpulkan koin, dan raih sertifikat.</p>
       <ul class="feat"><li>🗺️ Materi per kelompok kelas</li><li>🏆 Sertifikat otomatis</li><li>📴 Bisa dimainkan offline</li></ul>
@@ -279,7 +289,7 @@ body.light .mod .card,body.light #iosh{--tx:#eef2ff;--mut:#9aa6d6;--bd:rgba(255,
   <button class="btn alt" id="lback">← Peta</button>
   <h2 id="ltt"></h2><p id="lsub" style="color:var(--mut)"></p>
   <div class="grid" id="lgrid"></div>
-  <p style="color:var(--mut);font-size:14px">Level 10 adalah bos pulau. Bintang: ⭐⭐⭐ tanpa salah, ⭐⭐ salah sedikit, ⭐ lulus. Waktu tiap soal menyesuaikan tingkat kesulitan; level 8–10 bercampur dengan materi pulau sebelumnya.</p>
+  <p style="color:var(--mut);font-size:14px">Level 10 adalah bos pulau. Bintang: ⭐⭐⭐ tanpa salah, ⭐⭐ salah sedikit, ⭐ lulus. Waktu tiap soal menyesuaikan tingkat kesulitan (soal cerita 📖 mendapat tambahan waktu membaca); level 8–10 bercampur dengan materi pulau sebelumnya.</p>
 </section>
 
 <section id="quiz" class="scr">
@@ -830,6 +840,98 @@ SMP9:grp("SMP","SMP · Kelas 9",[["Bilangan berpangkat & bentuk akar",mixg(b2,ek
 SMA10:grp("SMA","SMA · Kelas 10",[["Eksponen & logaritma",mixg(sa1,log10)],["Sistem persamaan & pertidaksamaan",mixg(filt(sm8,/ dan x/),spl3,ptd10)],["Persamaan & fungsi kuadrat",mixg(sa2,kuad10,fk9)],["Trigonometri",mixg(cap(sa3,5),trg10)],["Barisan & deret",mixg(sa4,brs10)],["Vektor di bidang",mixg(vek,vek10)],["Statistika & peluang",mixg(c2,sa5,pel10)],["Campuran semua materi",mixg(log10,spl3,ptd10,kuad10,trg10,brs10,vek10,pel10,sa1,sa4)]]),
 SMA11:grp("SMA","SMA · Kelas 11",[["Trigonometri lanjutan",mixg(lift(sa3,6),trg11)],["Barisan & deret lanjut",mixg(lift(sa4,5),brs11)],["Fungsi komposisi & invers",mixg(sa7,inv11)],["Matriks",mixg(mat,mat11,mat11b)],["Persamaan lingkaran",mixg(c3,lng11)],["Peluang & kombinatorik",mixg(lift(sa5,4),pel11)],["Statistika",mixg(c2,stat11)],["Campuran semua materi",mixg(trg11,brs11,inv11,mat11,lng11,pel11,stat11)]]),
 SMA12:grp("SMA","SMA · Kelas 12",[["Limit fungsi",mixg(filt(sa6,/^lim/),lim12,lim12b)],["Turunan",mixg(filt(sa6,/^f\(x\)/),tur12)],["Aplikasi turunan",mixg(apl12,apl12b)],["Integral",mixg(c4,int12)],["Vektor & matriks",mixg(vek,mat,vek12,inv12)],["Peluang & statistika",mixg(c2,lift(sa5,5),bin12,stat11)],["Eksponen, logaritma & barisan",mixg(sa1,sa4,log10,brs10)],["Campuran semua materi",mixg(lim12,tur12,apl12,int12,inv12,vek12,bin12)]])};
+/* ===== SOAL CERITA ===== */
+const CS=(q,a,e,st)=>{const o=nq(q,a,e,st);o.s=1;o.t="cerita";return o},CSM=(q,a,w,e)=>{const o=mk(q,a,w,e);o.s=1;o.t="cerita";return o},
+CBR=["apel","jeruk","salak","mangga","pensil","buku","kelereng","permen"],cgcd=(a,b)=>b?cgcd(b,a%b):a,
+cer={
+tk:d=>{const n=nm(),it=pick(CBR),k=R(0,2),a=R(20,40)*d+R(10,40),b=R(2,9)*d+R(2,9),c=R(3,25);
+if(k==0)return CS(`${n} membeli ${a} ${it} pada pagi hari dan ${b} ${it} pada sore hari. Berapa ${it} yang dibeli semuanya?`,a+b,`${a} + ${b} = ${a+b}`);
+if(k==1)return CS(`Di gudang ada ${a+b} ${it}. Sebanyak ${b} ${it} dijual, lalu datang kiriman ${c} ${it}. Berapa ${it} sekarang?`,a+c,`${a+b} − ${b} + ${c} = ${a+c}`);
+return CS(`Sebuah bus membawa ${a} penumpang. Di terminal turun ${b} orang dan naik ${c} orang. Berapa penumpang sekarang?`,a-b+c,`${a} − ${b} + ${c} = ${a-b+c}`)},
+kb:d=>{const n=nm(),k=R(0,2),a=R(3,9),b=R(3,6+d),it=pick(CBR);
+if(k==0)return CS(`Satu kotak berisi ${a} ${it}. ${n} membeli ${b} kotak. Berapa ${it} yang ${n} bawa pulang?`,a*b,`${a} × ${b} = ${a*b}`);
+if(k==1)return CS(`${a*b} ${it} dibagi rata ke dalam ${b} kantong. Berapa ${it} dalam tiap kantong?`,a,`${a*b} ÷ ${b} = ${a}`);
+return CS(`${n} menabung ${a} ribu rupiah setiap minggu. Setelah ${b+2} minggu, tabungannya … ribu rupiah`,a*(b+2),`${a} × ${b+2} = ${a*(b+2)}`)},
+uang:d=>{const n=nm(),a=R(2,5),p=R(2,9)*(d>4?5:1),b=R(1,4),q=R(1,9)*(d>4?2:1);
+if(R(0,1)){const t=a*p,pay=Math.ceil((t+1)/10)*10;return CS(`${n} membeli ${a} kg gula @ Rp${p} ribu. Ia membayar dengan uang Rp${pay} ribu. Kembaliannya … ribu rupiah`,pay-t,`Total ${t} ribu, kembalian ${pay} − ${t} = ${pay-t}`)}
+const t=a*p+b*q;return CS(`${n} membeli ${a} buku @ Rp${p} ribu dan ${b} pulpen @ Rp${q} ribu. Total belanja … ribu rupiah`,t,`${a} × ${p} + ${b} × ${q} = ${t}`)},
+waktu:d=>{const h=R(5,10),m=pick([0,15,30,45]),dh=R(1,3+Math.floor(d/3)),dm=pick([10,15,20,30,40,45]),t=h*60+m+dh*60+dm,f=x=>String(Math.floor(x/60)).padStart(2,"0")+"."+String(x%60).padStart(2,"0");
+return CS(`Kereta berangkat pukul ${f(h*60+m)} dan tiba pukul ${f(t)}. Lama perjalanan … menit`,dh*60+dm,`Dari ${f(h*60+m)} sampai ${f(t)} = ${dh} jam ${dm} menit = ${dh*60+dm} menit`)},
+ukur:d=>{const a=R(2,9),b=pick([10,20,25,50]);return CS(`${nm()} punya pita sepanjang ${a} meter. Pita dipotong menjadi potongan sepanjang ${b} cm. Banyak potongan = …`,a*100/b,`${a} m = ${a*100} cm, lalu ${a*100} ÷ ${b} = ${a*100/b}`)},
+pec:d=>{const b=pick([2,3,4,5]),a=R(1,b-1),c=R(2,6+Math.floor(d/2));return CS(`Dari ${b*c} butir telur, ${a}/${b} bagian dipakai ${nm()} untuk membuat kue. Berapa butir telur yang dipakai?`,a*c,`${b*c} ÷ ${b} × ${a} = ${a*c}`)},
+persen:d=>{const k=R(0,2);
+if(k==0){const p=R(2,9)*100,x=pick([10,20,25,30,40,50]);return CS(`Sepatu seharga Rp${p} ribu mendapat diskon ${x}%. Harga yang dibayar … ribu rupiah`,p*(100-x)/100,`Diskon ${p*x/100} ribu, jadi ${p} − ${p*x/100} = ${p*(100-x)/100}`)}
+if(k==1){const t=R(2,12)*20,x=pick([10,20,25,30,40,50,60,75]);return CS(`Dari ${t} siswa, ${x}% gemar matematika. Banyak siswa yang gemar matematika = …`,t*x/100,`${x}% × ${t} = ${t*x/100}`)}
+const M=R(2,10),r=pick([4,5,6,8,10]),y=d>5?R(2,3):1;return CS(`${nm()} menabung Rp${M} juta dengan bunga tunggal ${r}% per tahun. Bunga setelah ${y} tahun … ribu rupiah`,M*r*10*y,`Bunga 1 tahun = ${r}% × ${M} juta = ${M*r*10} ribu; × ${y} tahun = ${M*r*10*y}`)},
+kec:d=>{const v=R(3,9)*10,t=R(2,5),k=R(0,2);
+if(k==0)return CS(`Motor ${nm()} melaju dengan kecepatan ${v} km/jam selama ${t} jam. Jarak yang ditempuh … km`,v*t,`${v} × ${t} = ${v*t}`);
+if(k==1)return CS(`Bus menempuh jarak ${v*t} km dalam ${t} jam. Kecepatan rata-rata bus … km/jam`,v,`${v*t} ÷ ${t} = ${v}`);
+return CS(`Jarak kota A ke kota B ${v*t} km. Mobil melaju ${v} km/jam. Waktu tempuh … jam`,t,`${v*t} ÷ ${v} = ${t}`)},
+luas:d=>{const p=R(6,12+d),l=R(3,p-1),k=R(0,2);
+if(k==0)return CS(`Kebun ${nm()} berbentuk persegi panjang berukuran ${p} m × ${l} m dan akan dipagari seluruh kelilingnya. Panjang pagar … m`,2*(p+l),`Keliling = 2 × (${p} + ${l}) = ${2*(p+l)}`);
+if(k==1)return CS(`Lantai berukuran ${p} m × ${l} m akan dipasang ubin berukuran 1 m². Banyak ubin yang dibutuhkan …`,p*l,`Luas = ${p} × ${l} = ${p*l}`);
+const s=R(1,l-1);return CS(`Taman berukuran ${p} m × ${l} m. Di tengahnya ada kolam persegi dengan sisi ${s} m. Luas taman di luar kolam … m²`,p*l-s*s,`${p} × ${l} − ${s} × ${s} = ${p*l-s*s}`)},
+vol:d=>{const p=R(4,12),l=R(3,8),t=R(3,8),q=R(2,5);
+if(R(0,1))return CS(`Bak mandi berbentuk balok berukuran ${p} dm × ${l} dm × ${t} dm dan terisi penuh. Volume air … liter`,p*l*t,`${p} × ${l} × ${t} = ${p*l*t} dm³ = ${p*l*t} liter`);
+return CS(`Bak air berkapasitas ${q*p*l} liter diisi dengan debit ${q} liter/menit. Bak penuh setelah … menit`,p*l,`${q*p*l} ÷ ${q} = ${p*l}`)},
+rata:d=>{const n=nm();if(d<4){const m=R(20,60),x=R(2,12);return CS(`Penjualan kue ${n} selama 3 hari: ${m-x}, ${m}, dan ${m+x} potong. Rata-rata penjualan per hari … potong`,m,`(${m-x} + ${m} + ${m+x}) ÷ 3 = ${m}`)}
+const a=R(60,95),b=R(60,95),c=R(60,95);let e=R(60,100);e+=(4-(a+b+c+e)%4)%4;if(e>100)e-=4;const r=(a+b+c+e)/4;return CS(`Nilai tiga ulangan ${n}: ${a}, ${b}, dan ${c}. Berapa nilai ulangan keempat agar rata-ratanya ${r}?`,e,`Jumlah 4 nilai = 4 × ${r} = ${4*r}; nilai keempat = ${4*r} − ${a+b+c} = ${e}`)},
+pel:d=>{const m=R(2,6),b=m+R(1,3),h=R(1,5),T=m+b+h;
+if(R(0,1))return CSM(`Kantong berisi ${m} kelereng merah, ${b} biru, dan ${h} hijau. Satu kelereng diambil secara acak. Peluang terambil kelereng merah = …`,`${m}/${T}`,[`${b}/${T}`,`${m}/${b+h}`,`${T-m}/${T}`],`Peluang = banyak merah ÷ semua kelereng = ${m}/${T}`);
+const p=pick([10,20,25,40,50]),n=R(2,9)*20;return CS(`Peluang hujan pada suatu hari ${p}%. Dalam ${n} hari, diperkirakan hari hujan sebanyak …`,n*p/100,`Frekuensi harapan = ${p}% × ${n} = ${n*p/100}`)},
+prop:d=>{const k=R(0,3),n=nm();
+if(k==0){const a=R(2,6),c=R(8,15),b=a+R(2,6);return CS(`Dengan ${a} liter bensin, motor ${n} menempuh ${a*c} km. Dengan ${b} liter bensin, jarak yang ditempuh … km`,b*c,`Jarak per liter = ${c} km, jadi ${b} × ${c} = ${b*c}`)}
+if(k==1){const A=pick([4,6,8,10,12]),H=pick([6,8,9,10,12,15]),T=A*H,B=pick([...Array(59).keys()].map(i=>i+2).filter(x=>T%x==0&&x>A&&T/x>=2));return CS(`${A} pekerja dapat menyelesaikan sebuah proyek dalam ${H} hari. Jika dikerjakan ${B} pekerja, proyek selesai dalam … hari`,T/B,`Pekerjaan = ${A} × ${H} = ${T} hari-orang; ${T} ÷ ${B} = ${T/B}`)}
+if(k==2){const a=R(2,5),c=R(1,8);return CS(`Pada peta berskala 1 : ${c}00.000, jarak dua kota pada peta ${a} cm. Jarak sebenarnya … km`,a*c,`${a} cm × ${c}00.000 = ${a*c}00.000 cm = ${a*c} km`)}
+const a=R(2,5),b=a+R(1,4),c=R(2,9);return CS(`Kelereng ${n} dan Dito berbanding ${a} : ${b}. Jika jumlah kelereng mereka ${(a+b)*c}, kelereng ${n} sebanyak …`,a*c,`Satu bagian = ${(a+b)*c} ÷ ${a+b} = ${c}; ${a} × ${c} = ${a*c}`)},
+kpk:d=>{const A=[4,6,8,9,10,12,15],a=pick(A),b=pick(A.filter(x=>x!=a)),l=a*b/cgcd(a,b);return CS(`Bus A berangkat setiap ${a} menit dan bus B setiap ${b} menit. Keduanya berangkat bersamaan pukul 06.00. Mereka berangkat bersamaan lagi setelah … menit`,l,`KPK dari ${a} dan ${b} adalah ${l}`)},
+bulat:d=>{const k=R(0,2),a=R(2,12)+d,b=R(2,9)+d;
+if(k==0)return CS(`Suhu di puncak gunung −${a}°C pada sore hari. Menjelang pagi suhu turun lagi ${b}°C. Suhu menjelang pagi … °C`,-(a+b),`−${a} − ${b} = −${a+b}`);
+if(k==1){const c=R(2,9);return CS(`Penyelam berada pada kedalaman ${a} m di bawah permukaan laut (−${a} m). Ia naik ${a+c} m. Posisi penyelam sekarang … m dari permukaan laut`,c,`−${a} + ${a+c} = ${c}`)}
+return CS(`Saldo ${nm()} −${a} ribu rupiah (berutang). Ia menyetor ${a+b} ribu rupiah. Saldo sekarang … ribu rupiah`,b,`−${a} + ${a+b} = ${b}`)},
+aljab:d=>{if(R(0,1)){const a=R(5,9),b=R(2,9),x=R(2,10);return CS(`Tarif taksi: biaya buka Rp${a} ribu ditambah Rp${b} ribu tiap km. ${nm()} membayar Rp${a+b*x} ribu. Jarak perjalanan … km`,x,`${a} + ${b}x = ${a+b*x}, maka ${b}x = ${b*x}, sehingga x = ${x}`)}
+const a=R(5,20),m=R(2,5);return CS(`Umur ayah ${m} kali umur anaknya. Selisih umur mereka ${(m-1)*a} tahun. Umur anak … tahun`,a,`Misal anak = x, ayah = ${m}x; ${m}x − x = ${(m-1)*a}, sehingga x = ${a}`)},
+spl:d=>{const p=R(1,6),q=R(2,9);
+if(R(0,1))return CS(`${nm()} membeli 2 pensil dan 3 buku seharga Rp${2*p+3*q} ribu. Dito membeli 3 pensil dan 2 buku seharga Rp${3*p+2*q} ribu. Harga 1 pensil … ribu rupiah`,p,`Jumlah kedua belanja: 5 pensil + 5 buku = ${5*p+5*q}, jadi pensil + buku = ${p+q}. Selisihnya: pensil − buku = ${p-q}. Maka pensil = ${p}`);
+const a=R(25,45),b=R(5,20);return CS(`Jumlah umur ayah dan anak ${a+b} tahun, selisihnya ${a-b} tahun. Umur ayah … tahun`,a,`Ayah = (${a+b} + ${a-b}) ÷ 2 = ${a}`)},
+pyth:d=>{const T=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29]]),m=T[2]<20&&d<6?R(1,3):1,[a,b,c]=T.map(x=>x*m);
+if(R(0,1))return CS(`Tangga sepanjang ${c} m disandarkan pada dinding. Jarak kaki tangga ke dinding ${a} m. Tinggi ujung tangga dari tanah … m`,b,`Tinggi² = ${c}² − ${a}² = ${c*c-a*a}, sehingga tinggi = ${b}`);
+return CS(`Lapangan berbentuk persegi panjang berukuran ${a} m × ${b} m. Panjang diagonal lapangan … m`,c,`Diagonal² = ${a}² + ${b}² = ${a*a+b*b}, sehingga diagonal = ${c}`)},
+ling:d=>{const r=7*R(1,3+(d>5?2:0)),k=R(0,2),n=R(2,6);
+if(k==0)return CS(`Roda sepeda berjari-jari ${r} cm. Dengan π = 22/7, keliling roda … cm`,44*r/7,`K = 2πr = 2 × 22/7 × ${r} = ${44*r/7}`);
+if(k==1)return CS(`Sebuah taman berbentuk lingkaran dengan jari-jari ${r} m. Dengan π = 22/7, luas taman … m²`,22*r*r/7,`L = πr² = 22/7 × ${r} × ${r} = ${22*r*r/7}`);
+return CS(`Roda berjari-jari ${r} cm berputar ${n} kali. Dengan π = 22/7, jarak yang ditempuh … cm`,44*r/7*n,`Keliling = ${44*r/7} cm; × ${n} putaran = ${44*r/7*n}`)},
+lengkung:d=>{const t=R(2,15);return CS(`Tangki berbentuk tabung dengan jari-jari 7 cm dan tinggi ${t} cm. Dengan π = 22/7, volume tangki … cm³`,154*t,`V = πr²t = 22/7 × 49 × ${t} = ${154*t}`)},
+sbg:d=>{const b=R(2,4),k=R(2,6),h=R(1,3)*(d>5?2:1);return CS(`Tiang setinggi ${h} m memiliki bayangan ${b} m. Pada saat yang sama, sebuah pohon memiliki bayangan ${b*k} m. Tinggi pohon … m`,h*k,`Perbandingan senilai: ${h} × ${b*k} ÷ ${b} = ${h*k}`)},
+fung:d=>{const a=R(3,9),b=R(2,6),n=R(3,8+d);return CS(`Tarif parkir: Rp${a} ribu untuk jam pertama, lalu Rp${b} ribu untuk tiap jam berikutnya. Biaya parkir ${n} jam … ribu rupiah`,a+(n-1)*b,`${a} + (${n} − 1) × ${b} = ${a+(n-1)*b}`)},
+kuad:d=>{const k=R(0,2);
+if(k==0){const w=R(3,12),df=R(1,6),p=w+df;return CS(`Kebun berbentuk persegi panjang dengan keliling ${2*(p+w)} m. Panjangnya ${df} m lebih dari lebarnya. Luas kebun … m²`,p*w,`Panjang + lebar = ${p+w}, panjang − lebar = ${df}; lebar = ${w}, panjang = ${p}, luas = ${p*w}`)}
+if(k==1){const a=R(2,9)*2;return CS(`Tinggi bola yang dilempar ke atas dinyatakan h(t) = ${a}t − t² (meter). Tinggi maksimum bola … m`,a*a/4,`Maksimum di t = ${a}/2 = ${a/2}; h = ${a*a/4}`)}
+const y=R(2,10),df=R(1,6),x=y+df;return CS(`Dua bilangan positif berselisih ${df} dan hasil kalinya ${x*y}. Bilangan yang lebih besar adalah …`,x,`x(x − ${df}) = ${x*y} → (x − ${x})(x + ${y}) = 0, sehingga x = ${x}`)},
+brs:d=>{const k=R(0,2);
+if(k==0){const a=R(10,50),b=R(5,20),n=R(5,12);return CS(`Tabungan awal Rp${a} ribu dan bertambah Rp${b} ribu tiap bulan. Tabungan pada bulan ke-${n} … ribu rupiah`,a+(n-1)*b,`Un = a + (n − 1)b = ${a} + ${n-1} × ${b} = ${a+(n-1)*b}`)}
+if(k==1){const a=R(10,30),b=R(2,5),n=R(6,12),J=n*(2*a+(n-1)*b)/2;return CS(`Sebuah aula memiliki ${n} baris kursi. Baris pertama ${a} kursi dan tiap baris berikutnya bertambah ${b} kursi. Seluruh kursi … buah`,J,`Sn = n/2 × (2a + (n − 1)b), hasilnya ${J}`)}
+const a=R(2,5),n=R(3,6);return CS(`Bakteri mula-mula ${a} sel dan menjadi 2 kali lipat setiap jam. Banyak bakteri setelah ${n} jam … sel`,a*2**n,`Un = a × 2^${n} = ${a} × ${2**n} = ${a*2**n}`)},
+eks:d=>{const a=R(2,6),n=R(2,5);
+if(R(0,1))return CS(`Populasi ikan ${a*50} ekor menjadi 2 kali lipat setiap 3 bulan. Setelah ${3*n} bulan, populasinya … ekor`,a*50*2**n,`${n} kali penggandaan: ${a*50} × 2^${n} = ${a*50*2**n}`);
+return CS(`Uang ${a} juta rupiah menjadi 2 kali lipat tiap tahun. Setelah beberapa tahun menjadi ${a*2**n} juta. Lama waktunya … tahun`,n,`${a*2**n} ÷ ${a} = 2^${n}, jadi n = ${n}`)},
+trig:d=>{const a=R(3,20);
+if(R(0,1))return CS(`Dari titik yang berjarak ${a} m dari kaki menara, sudut elevasi puncak menara 45°. Tinggi menara … m`,a,`tan 45° = 1, sehingga tinggi = ${a} × 1 = ${a}`);
+return CS(`Tangga sepanjang ${2*a} m bersandar pada dinding membentuk sudut 30° dengan tanah. Tinggi ujung tangga … m`,a,`Tinggi = ${2*a} × sin 30° = ${2*a} × 1/2 = ${a}`)},
+turun:d=>{const k=R(0,2);
+if(k==0){const a=R(2,9),t=R(2,6);return CS(`Posisi mobil mainan dinyatakan s(t) = t² + ${a}t (meter). Kecepatan sesaat saat t = ${t} detik … m/s`,2*t+a,`v = s′(t) = 2t + ${a} = ${2*t+a}`)}
+if(k==1){const q=R(3,12)*4;return CS(`Pak Tani memiliki pagar sepanjang ${q} m untuk membuat kandang persegi panjang. Luas maksimum kandang … m²`,q*q/16,`Luas maksimum dicapai bila berbentuk persegi dengan sisi ${q/4} m, luas = ${q*q/16}`)}
+const a=R(2,8),T=R(2,6);return CS(`Biaya produksi x unit dinyatakan C(x) = x² + ${2*a}x (ribu rupiah). Biaya marjinal C′(x) saat x = ${T} … ribu rupiah`,2*T+2*a,`C′(x) = 2x + ${2*a} = ${2*T+2*a}`)},
+integ:d=>{const a=R(1,6),T=R(2,6);
+if(R(0,1))return CS(`Kecepatan sebuah benda v(t) = ${2*a}t m/s. Jarak yang ditempuh dari t = 0 sampai t = ${T} detik … m`,a*T*T,`s = ∫ ${2*a}t dt = ${a}t²; pada t = ${T}: ${a} × ${T*T} = ${a*T*T}`);
+return CS(`Debit air yang mengalir dinyatakan Q(t) = ${3*a}t² liter/menit. Volume air dari t = 0 sampai t = ${T} menit … liter`,a*T**3,`V = ∫ ${3*a}t² dt = ${a}t³ = ${a} × ${T**3} = ${a*T**3}`)},
+komb:d=>{const k=R(0,2);
+if(k==0){const n=R(4,8);return CS(`Dari ${n} pelari akan ditentukan juara 1, 2, dan 3. Banyak susunan juara yang mungkin …`,n*(n-1)*(n-2),`${n} × ${n-1} × ${n-2} = ${n*(n-1)*(n-2)}`)}
+if(k==1){const n=R(5,9),r=R(2,3),c=r==2?n*(n-1)/2:n*(n-1)*(n-2)/6;return CS(`Dari ${n} siswa akan dipilih ${r} orang sebagai perwakilan kelas. Banyak cara memilih …`,c,`Kombinasi ${r} dari ${n} = ${c}`)}
+const a=R(2,5),b=R(2,4),c=R(2,4);return CS(`${nm()} memiliki ${a} baju, ${b} celana, dan ${c} sepatu. Banyak pasangan pakaian yang dapat dipakai …`,a*b*c,`${a} × ${b} × ${c} = ${a*b*c}`)}},
+ALLF={SD:["tk","kb","uang","waktu","ukur","pec","persen","kec","luas","vol","rata","pel","prop","kpk"],SMP:["bulat","persen","prop","aljab","luas","rata","spl","pyth","ling","vol","pel","fung","kuad","sbg","lengkung","eks"],SMA:["kuad","brs","eks","trig","komb","fung","turun","integ","spl","ling","rata","pel"]},
+MAPF=[[/soal cerita|campuran|bos akhir/,0],[/eksponen.*barisan/,["eks","brs"]],[/peluang & statistika|statistika & peluang|data, koordinat/,["komb","pel","rata"]],[/bangun datar & bangun ruang/,["luas","vol"]],[/nilai tempat|tambah|kurang/,["tk"]],[/kali & bagi|bilangan besar/,["kb","tk"]],[/fpb|kpk/,["kpk","kb"]],[/\buang\b|waktu|panjang & berat/,["uang","waktu","ukur"]],[/satuan|kecepatan/,["ukur","kec","prop"]],[/bilangan bulat/,["bulat"]],[/pecahan|desimal|persen/,["pec","persen"]],[/perbandingan|proporsi/,["prop"]],[/aljabar|persamaan & pertidaksamaan linear/,["aljab"]],[/relasi|gradien|fungsi komposisi/,["fung"]],[/spldv|sistem persamaan|matriks|vektor/,["spl"]],[/pythagoras/,["pyth"]],[/lingkaran/,["ling"]],[/sisi lengkung/,["lengkung"]],[/sisi datar|bangun ruang|volume/,["vol"]],[/kekongruenan|kesebangunan/,["sbg"]],[/keliling|luas|garis, sudut/,["luas"]],[/kuadrat/,["kuad"]],[/barisan|deret/,["brs"]],[/eksponen|logaritma|berpangkat/,["eks"]],[/trigonometri/,["trig"]],[/limit|turunan/,["turun"]],[/integral/,["integ"]],[/peluang/,["pel","komb"]],[/statistik|data|pola/,["rata"]]];
+function storyFams(i){const n=G[st.k].isl[i][2].toLowerCase();for(const [re,f] of MAPF)if(re.test(n))return f||ALLF[st.j];return ALLF[st.j]}
 /* ===== STATE ===== */
 const KEY="mathquest_nusantara_v1";
 let st={name:"",j:"SD",av:"🐒",coins:0,earned:0,xp:0,p:{SD:{},SMP:{},SMA:{}},b:[],streak:0,last:"",day:{}},mute=false,selJ="SD",selK="SD1",selAv="🐒";
@@ -879,10 +981,10 @@ $("#lback").onclick=showMap;
 const NQ=[8,8,9,9,10,10,11,12,12,15],SUPM="⁰¹²³⁴⁵⁶⁷⁸⁹⁻",SUBM="₀₁₂₃₄₅₆₇₈₉";
 function mj(s){return esc(s).replace(/½/g,"1/2").replace(/⅓/g,"1/3").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,m=>"<sup>"+[...m].map(c=>c=="⁻"?"−":SUPM.indexOf(c)).join("")+"</sup>").replace(/[₀-₉]+/g,m=>"<sub>"+[...m].map(c=>SUBM.indexOf(c)).join("")+"</sub>").replace(/\^(-?\w+)/g,"<sup>$1</sup>").replace(/ᵖ/g,"<sup><i>p</i></sup>").replace(/(\d+)\/(\d+)/g,'<span class="fr"><span>$1</span><span>$2</span></span>').replace(/√(\d+)/g,'<span class="rt">√<span class="rv">$1</span></span>')}
 let Q,qi,lives,wrong,okc,tm,tl,hinted,done,armed=false,ML=3,TT=30;
-function start(i,l){cur={i,l};st.p[st.k]=st.p[st.k]||{};const g0=G[st.k].isl[i][3],pool=G[st.k].isl.slice(0,i+1).map(x=>x[3]),g=l>=8?(d=>R(0,2)?g0(d):pick(pool)(d)):g0,n=NQ[l-1];const nrm=q=>(q.t||"")+q.q.replace(/(\p{Extended_Pictographic}\uFE0F?)+/gu,"◆").replace(/[-−]?\d+(?:[.,]\d+)?/g,"#").slice(0,36);
-Q=[];const seen=new Set(),ks=[];let k=0;while(Q.length<n&&k++<700){let q=g(l);if(l>=3&&st.k!="SD1")q=vary(q);const kk=nrm(q);if(seen.has(q.q))continue;if(k<400&&(kk==ks[ks.length-1]||kk==ks[ks.length-2]||(q.t&&Q.length&&Q[Q.length-1].t==q.t)))continue;seen.add(q.q);Q.push(q);ks.push(kk)}const wk=st.wk[st.k+i]||0;if(wk>=3){const q=g(Math.max(1,l-3));q.e="📘 Latihan tambahan: "+q.e;Q.unshift(q);st.wk[st.k+i]=0}qi=0;lives=ML=3+(Q.length>=10?1:0)+(Q.length>=12?1:0);wrong=0;okc=0;armed=false;$("#mon").textContent=l==10?"🐉":J[st.j].mon;go("quiz");ask()}
+function start(i,l){cur={i,l};st.p[st.k]=st.p[st.k]||{};const g0=G[st.k].isl[i][3],pool=G[st.k].isl.slice(0,i+1).map(x=>x[3]),gb=l>=8?(d=>R(0,2)?g0(d):pick(pool)(d)):g0,fams=storyFams(i),pr=/soal cerita/i.test(G[st.k].isl[i][2])?.85:l<2?0:Math.min(.5,.12+l*.04),g=d=>R(0,99)<pr*100?cer[pick(fams)](d):gb(d),n=NQ[l-1];const nrm=q=>(q.t||"")+q.q.replace(/(\p{Extended_Pictographic}\uFE0F?)+/gu,"◆").replace(/[-−]?\d+(?:[.,]\d+)?/g,"#").slice(0,36);
+Q=[];const seen=new Set(),ks=[];let k=0;while(Q.length<n&&k++<700){let q=g(l);if(l>=3&&st.k!="SD1")q=vary(q);const kk=nrm(q);if(seen.has(q.q))continue;if(k<400&&(kk==ks[ks.length-1]||kk==ks[ks.length-2]||(q.t&&q.t!="cerita"&&Q.length&&Q[Q.length-1].t==q.t)))continue;seen.add(q.q);Q.push(q);ks.push(kk)}const wk=st.wk[st.k+i]||0;if(wk>=3){const q=g(Math.max(1,l-3));q.e="📘 Latihan tambahan: "+q.e;Q.unshift(q);st.wk[st.k+i]=0}qi=0;lives=ML=3+(Q.length>=10?1:0)+(Q.length>=12?1:0);wrong=0;okc=0;armed=false;$("#mon").textContent=l==10?"🐉":J[st.j].mon;go("quiz");ask()}
 function lifeUI(){$("#lv").textContent="❤️".repeat(lives)+"🖤".repeat(Math.max(0,ML-lives));$("#qc").textContent="🪙 "+st.coins;$("#hp").style.width=(Q.length-okc)/Q.length*100+"%"}
-function ask(){hinted=false;done=false;const q=Q[qi];$("#qn").textContent=`Soal ${qi+1}/${Q.length}`;lifeUI();$("#qt").innerHTML='<div class="qi">'+mj(q.q)+'</div>';$("#ops").innerHTML=q.o.map((o,i)=>`<button class="op" data-i="${i}"><span class="k">${"ABCD"[i]}</span>${mj(fm(o))}</button>`).join("");$("#fb").innerHTML="";$("#hint").disabled=false;$("#sw").textContent="🔁 "+st.inv.swap;$("#sd").textContent=armed?"🛡️ aktif":"🛡️ "+st.inv.shield;TT=tl=Math.round({SD:12,SMP:16,SMA:20}[st.j]+cur.l*2+Math.min(20,q.q.length/3));$("#qn").textContent+=" · ⏱ "+TT+" dtk";clearInterval(tm);tm=setInterval(()=>{tl-=.1;$("#bar").style.width=Math.max(0,tl/TT*100)+"%";if(tl<=0)ans(-1)},100)}
+function ask(){hinted=false;done=false;const q=Q[qi];$("#qn").textContent=`Soal ${qi+1}/${Q.length}`;lifeUI();$("#qt").innerHTML='<div class="qi'+(q.s?' cr':'')+'">'+mj(q.q)+'</div>';$("#ops").innerHTML=q.o.map((o,i)=>`<button class="op" data-i="${i}"><span class="k">${"ABCD"[i]}</span>${mj(fm(o))}</button>`).join("");$("#fb").innerHTML="";$("#hint").disabled=false;$("#sw").textContent="🔁 "+st.inv.swap;$("#sd").textContent=armed?"🛡️ aktif":"🛡️ "+st.inv.shield;TT=tl=Math.round({SD:25,SMP:32,SMA:40}[st.j]+cur.l*3+(q.s?12+q.q.split(/\s+/).length*1.1:Math.min(30,q.q.length/2.5)));$("#qn").textContent+=(q.s?" · 📖":"")+" · ⏱ "+TT+" dtk";clearInterval(tm);tm=setInterval(()=>{tl-=.1;$("#bar").style.width=Math.max(0,tl/TT*100)+"%";if(tl<=0)ans(-1)},100)}
 document.addEventListener("keydown",e=>{if(!$("#quiz").classList.contains("on")||done||e.ctrlKey||e.metaKey||e.altKey||e.key.length!=1)return;const n="1234".includes(e.key)?+e.key-1:"abcd".indexOf(e.key.toLowerCase());const b=n>=0?document.querySelectorAll(".op")[n]:null;if(b&&!b.disabled)b.click()});
 $("#ops").onclick=e=>{const b=e.target.closest(".op");if(b&&!b.disabled)ans(+b.dataset.i)};
 function ans(i){clearInterval(tm);done=true;const q=Q[qi],bs=[...document.querySelectorAll(".op")];bs.forEach(b=>b.disabled=true);$("#hint").disabled=true;bs[q.c].classList.add("ok");if(i==q.c){okc++;bp(660);lifeUI();qi++;setTimeout(nx,650)}else{if(i>=0)bs[i].classList.add("no");bp(200,.3);const sv=armed;if(armed){armed=false}else{lives--;wrong++;st.wk[st.k+cur.i]=(st.wk[st.k+cur.i]||0)+1;save()}lifeUI();$("#fb").innerHTML=`<div class="ex">${i<0?"⏰ Waktu habis. ":(sv?"🛡️ Perisai menyelamatkanmu! ":"❌ Belum tepat. ")}💡 ${mj(q.e)}</div><button class="btn" id="nxb">Lanjut</button>`;$("#nxb").onclick=()=>{qi++;nx()}}}
@@ -961,7 +1063,7 @@ addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;instUI()});
 addEventListener("appinstalled",()=>{dp=null;instUI()});
 document.addEventListener("click",async e=>{if(e.target.closest(".inst")){if(dp){dp.prompt();try{await dp.userChoice}catch(x){}dp=null;instUI()}else if(isIOS)$("#iosh").hidden=false}else if(e.target.id=="iosx")$("#iosh").hidden=true});
 instUI();
-(function(){const sp=$("#splash");setTimeout(()=>{sp.classList.add("out");setTimeout(()=>sp.remove(),600)},matchMedia("(prefers-reduced-motion:reduce)").matches?500:2100)})();
+(function(){const sp=$("#splash"),bd=document.body;bd.classList.add("booting");setTimeout(()=>{sp.classList.add("out");setTimeout(()=>{sp.remove();bd.classList.remove("booting");bd.classList.add("ready")},450)},matchMedia("(prefers-reduced-motion:reduce)").matches?500:2100)})();
 homeUI();if(st.name)showMap();
 </script>
 </body>
